@@ -35,7 +35,7 @@ Skeleton with a database connection. Placeholder home page, `/api/health`, and a
 - Prefer server components and route handlers; add client components only when interactivity needs them.
 - Keep secrets in environment variables (Vercel project settings / `.env.local`), never in the repo.
 - Small, focused commits.
-- **Worktrees:** when creating a git worktree, add it to the `folders` list in `cover-desk.code-workspace` (`{ "name": "worktree: <name>", "path": ".claude/worktrees/<name>" }`) so it shows in the VS Code sidebar. Remove the entry when the worktree is deleted.
+- **Worktrees:** when creating a git worktree, add it to the `folders` list in the user's local `cover-desk.code-workspace` (`{ "name": "worktree: <name>", "path": "<absolute path to the worktree>" }`) so it shows in the VS Code sidebar. Remove the entry when the worktree is deleted. The workspace file is gitignored (it holds machine-specific paths), so don't commit it.
 
 ## Layout
 - `app/` — routes, layout, pages
