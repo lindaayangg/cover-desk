@@ -7,4 +7,6 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
-.claude/worktrees
+# Local editor / tool settings
+.claude/
+.vscode/
