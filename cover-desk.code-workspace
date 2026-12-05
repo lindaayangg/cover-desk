@@ -1,7 +1,13 @@
 {
   "folders": [
-    { "name": "cover-desk (main)", "path": "/Users/lindayang/Desktop/cover-desk" },
-    { "name": "worktree: scaffold", "path": "/Users/lindayang/Desktop/cover-desk/.claude/worktrees/scaffold" }
+    {
+      "name": "cover-desk (main)",
+      "path": "/Users/lindayang/Desktop/cover-desk"
+    },
+    {
+      "name": "worktree: scaffold (neon-db-connection)",
+      "path": "/Users/lindayang/Desktop/cover-desk/.claude/worktrees/scaffold"
+    }
   ],
   "settings": {
     "git.detectWorktrees": true,
