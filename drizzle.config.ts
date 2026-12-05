@@ -4,6 +4,7 @@ import { defineConfig } from "drizzle-kit";
 //   npx dotenv -e .env.local -- npx drizzle-kit push
 export default defineConfig({
   dialect: "postgresql",
+  casing: "snake_case",
   schema: "./lib/db/schema.ts",
   out: "./drizzle",
   dbCredentials: { url: process.env.DATABASE_URL_UNPOOLED! },
