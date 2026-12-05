@@ -1,0 +1,10 @@
+{
+  "folders": [
+    { "name": "cover-desk (main)", "path": "." },
+    { "name": "worktree: scaffold", "path": ".claude/worktrees/scaffold" }
+  ],
+  "settings": {
+    "git.detectWorktrees": true,
+    "git.repositoryScanMaxDepth": 4
+  }
+}
