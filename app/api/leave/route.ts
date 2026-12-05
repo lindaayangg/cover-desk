@@ -1,6 +1,6 @@
 import { getDb } from "@/lib/db";
 import { createLeaveRepo } from "@/src/leave/repo";
-import { InvalidLeaveError, markLeave } from "@/src/leave/service";
+import { InvalidLeaveError, createLeave } from "@/src/leave/service";
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -14,7 +14,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const created = await markLeave(createLeaveRepo(getDb()), body as Record<string, unknown>);
+    const created = await createLeave(createLeaveRepo(getDb()), body as Record<string, unknown>);
     return Response.json(created, { status: 201 });
   } catch (e) {
     if (e instanceof InvalidLeaveError) {

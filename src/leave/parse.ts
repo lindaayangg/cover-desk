@@ -1,4 +1,5 @@
 import { isCalendarDate } from "@/lib/dates";
+import { isId } from "@/lib/ids";
 import { leaveType } from "@/lib/db/schema";
 
 type LeaveType = (typeof leaveType.enumValues)[number];
@@ -18,8 +19,8 @@ export function parseLeave(input: Record<string, unknown>): ParseResult {
   const errors: string[] = [];
   const { staffId, type, startDate, endDate } = input;
 
-  if (!Number.isInteger(staffId) || (staffId as number) < 1) {
-    errors.push("staffId must be a positive whole number");
+  if (!isId(staffId)) {
+    errors.push("staffId must be a valid id");
   }
   if (!leaveType.enumValues.includes(type as LeaveType)) {
     errors.push(`type must be one of: ${leaveType.enumValues.join(", ")}`);
