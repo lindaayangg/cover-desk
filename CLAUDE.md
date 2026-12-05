@@ -17,9 +17,9 @@ Skeleton with a database connection. Placeholder home page, `/api/health`, and a
 
 ## Database
 
-- Use `getDb()` from `lib/db` (lazy, so `next build` works without env vars). Don't wrap the client in a `Proxy`.
+- Use `getDb()` from `@/server/db` (lazy, so `next build` works without env vars). Don't wrap the client in a `Proxy`.
 - App uses `DATABASE_URL` (pooled). Migrations use `DATABASE_URL_UNPOOLED` (see `drizzle.config.ts`).
-- Schema lives in `lib/db/schema.ts`, snake_case columns. It is a draft until the data model is agreed with the user.
+- Schema lives in `src/server/db/schema.ts`, snake_case columns. It is a draft until the data model is agreed with the user.
 - Drizzle Kit doesn't auto-load `.env.local`: `npx dotenv -e .env.local -- npx drizzle-kit push` (install `dotenv-cli` first).
 - Neon Free is not HIPAA-covered: fake data only until the user confirms compliance.
 - `GET /api/health` runs `select 1` to verify the connection.
@@ -64,5 +64,11 @@ Skeleton with a database connection. Placeholder home page, `/api/health`, and a
 
 ## Layout
 
-- `app/` — routes, layout, pages
-- `lib/db/` — database client and schema
+- `src/app/` — routes, layout, pages; API route handlers stay thin (parse, call, map to status codes)
+- `src/server/db/` — database client, schema, seed, and one query file per feature (`shift.ts`, `leave.ts`, `schedule.ts`). Server-only.
+- `src/server/services/` — one file per feature: input validation and business logic that composes queries (`parseShift`, `parseLeave`, `getSchedule`)
+- `src/lib/` — shared pure helpers (dates, ids, period maths)
+- `src/types/` — types shared by server and browser (e.g. `Schedule`)
+- `src/policy/` — scheduling rules as plain data plus the engine; pure, runs in the browser and again on the server at approval
+- `drizzle/` — generated migrations; `data/` — fake seed data
+- Add `src/components/`, `src/hooks/` and `src/server/actions/` when the first one is needed, not before.

@@ -5,7 +5,7 @@ import { defineConfig } from "drizzle-kit";
 export default defineConfig({
   dialect: "postgresql",
   casing: "snake_case",
-  schema: "./lib/db/schema.ts",
+  schema: "./src/server/db/schema.ts",
   out: "./drizzle",
   dbCredentials: { url: process.env.DATABASE_URL_UNPOOLED! },
 });

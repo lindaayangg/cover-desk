@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseShift } from "./parse";
+import { parseShift } from "./shift";
 
 const valid = { staffId: 3, shiftTypeId: 7, startDate: "2026-03-02" };
 

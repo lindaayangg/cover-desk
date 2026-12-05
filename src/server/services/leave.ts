@@ -1,6 +1,6 @@
 import { isCalendarDate } from "@/lib/dates";
 import { isId } from "@/lib/ids";
-import { leaveType } from "@/lib/db/schema";
+import { leaveType } from "@/server/db/schema";
 
 type LeaveType = (typeof leaveType.enumValues)[number];
 

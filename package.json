@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "db:seed": "tsx --env-file=.env.local lib/db/seed.ts",
-    "test": "tsx --test"
+    "db:seed": "tsx --env-file=.env.local src/server/db/seed.ts",
+    "test": "tsx --conditions=react-server --test"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
