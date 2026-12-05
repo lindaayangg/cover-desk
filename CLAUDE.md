@@ -3,11 +3,20 @@
 Hospital scheduling tool for a manager in the **imaging department** (radiology: X-ray, CT, MRI, ultrasound, etc.). When staff are out, the manager uses Cover Desk to quickly find who can cover the shift.
 
 ## Status
-Empty skeleton. Only a placeholder home page exists. No data model, auth, or database yet.
+Skeleton with a database connection. Placeholder home page, `/api/health`, and an empty schema. No data model or auth yet.
 
 ## Stack
 - Next.js (App Router) + TypeScript, deployed on Vercel
-- No database or auth chosen yet. Ask before adding one (Vercel Marketplace options such as Neon Postgres are candidates).
+- Neon Postgres (Vercel Marketplace, Free plan) via `@neondatabase/serverless` + Drizzle ORM. Env vars are injected by Vercel; pull locally with `vercel env pull .env.local`.
+- No auth chosen yet. Ask before adding it.
+
+## Database
+- Use `getDb()` from `lib/db` (lazy, so `next build` works without env vars). Don't wrap the client in a `Proxy`.
+- App uses `DATABASE_URL` (pooled). Migrations use `DATABASE_URL_UNPOOLED` (see `drizzle.config.ts`).
+- Schema lives in `lib/db/schema.ts`. It is empty until the data model is agreed with the user.
+- Drizzle Kit doesn't auto-load `.env.local`: `npx dotenv -e .env.local -- npx drizzle-kit push` (install `dotenv-cli` first).
+- Neon Free is not HIPAA-covered: fake data only until the user confirms compliance.
+- `GET /api/health` runs `select 1` to verify the connection.
 
 ## Commands
 - `npm run dev` — local dev server
@@ -26,7 +35,8 @@ Empty skeleton. Only a placeholder home page exists. No data model, auth, or dat
 - Prefer server components and route handlers; add client components only when interactivity needs them.
 - Keep secrets in environment variables (Vercel project settings / `.env.local`), never in the repo.
 - Small, focused commits.
-- **Worktrees:** when creating a git worktree, add it to the `folders` list in `cover-desk.code-workspace` (`{ "name": "worktree: <name>", "path": ".claude/worktrees/<name>" }`) so it shows in the VS Code sidebar. Remove the entry when the worktree is deleted.
+- **Worktrees:** when creating a git worktree, add it to the `folders` list in the user's local `cover-desk.code-workspace` (`{ "name": "worktree: <name>", "path": "<absolute path to the worktree>" }`) so it shows in the VS Code sidebar. Remove the entry when the worktree is deleted. The workspace file is gitignored (it holds machine-specific paths), so don't commit it.
 
 ## Layout
 - `app/` — routes, layout, pages
+- `lib/db/` — database client and schema
