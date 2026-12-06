@@ -12,6 +12,8 @@ export type Cell = {
 export type Grid = {
   days: string[];
   rows: { staff: Staff; cells: Cell[] }[];
+  // Shifts nobody is on, one entry per day.
+  open: Cell["shifts"][];
 };
 
 // One row per person and one cell per day of the period.
@@ -36,5 +38,11 @@ export function buildGrid(schedule: Schedule): Grid {
     return { staff, cells };
   });
 
-  return { days, rows };
+  const open = days.map((day) =>
+    schedule.shifts
+      .filter((s) => s.staffId === null && s.startDate === day)
+      .map((s) => ({ id: s.id, code: codeOf.get(s.shiftTypeId)! })),
+  );
+
+  return { days, rows, open };
 }

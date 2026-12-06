@@ -1,3 +1,4 @@
+import type { Gap } from "@/domain/gaps";
 import type { Operation } from "@/domain/plan";
 import type { Schedule } from "@/types/schedule";
 
@@ -7,6 +8,7 @@ const range = (start: string, end: string) =>
 export function PlanList({
   schedule,
   plan,
+  uncovered,
   onDiscard,
   onApprove,
   notice,
@@ -14,12 +16,17 @@ export function PlanList({
   // The saved schedule, so a removal can say which leave it removes.
   schedule: Schedule;
   plan: Operation[];
+  // Gaps left after the plan. Approving is allowed with gaps open.
+  uncovered: { created: Gap[]; existing: Gap[] };
   onDiscard: (index: number) => void;
   onApprove: () => void;
   notice: string | null;
 }) {
   const nameOf = new Map(schedule.staff.map((s) => [s.id, s.name]));
   const codeOf = new Map(schedule.shiftTypes.map((t) => [t.id, t.code]));
+
+  const owner = (staffId: number | null) =>
+    staffId === null ? "open" : nameOf.get(staffId);
 
   function describe(operation: Operation) {
     switch (operation.kind) {
@@ -31,13 +38,27 @@ export function PlanList({
           ? `Remove ${leave.type.replaceAll("_", " ")}: ${nameOf.get(leave.staffId)}, ${range(leave.startDate, leave.endDate)}`
           : `Remove leave ${operation.leaveId}`;
       }
-      case "assign_shift":
-        return `Assign ${codeOf.get(operation.shiftTypeId)}: ${nameOf.get(operation.staffId)}, ${operation.startDate}`;
-      case "remove_shift": {
+      case "assign_shift": {
+        const { target } = operation;
+        if (!("shiftId" in target)) {
+          return `Assign ${codeOf.get(target.shiftTypeId)}: ${nameOf.get(operation.staffId)}, ${target.startDate}`;
+        }
+        const shift = schedule.shifts.find((s) => s.id === target.shiftId);
+        return shift
+          ? `Assign ${codeOf.get(shift.shiftTypeId)} on ${shift.startDate}: ${owner(shift.staffId)} → ${owner(operation.staffId)}`
+          : `Assign shift ${target.shiftId}`;
+      }
+      case "delete_shift": {
         const shift = schedule.shifts.find((s) => s.id === operation.shiftId);
         return shift
-          ? `Remove ${codeOf.get(shift.shiftTypeId)}: ${nameOf.get(shift.staffId)}, ${shift.startDate}`
-          : `Remove shift ${operation.shiftId}`;
+          ? `Delete ${codeOf.get(shift.shiftTypeId)}: ${owner(shift.staffId)}, ${shift.startDate}`
+          : `Delete shift ${operation.shiftId}`;
+      }
+      case "unassign_shift": {
+        const shift = schedule.shifts.find((s) => s.id === operation.shiftId);
+        return shift
+          ? `Unassign ${codeOf.get(shift.shiftTypeId)}: ${owner(shift.staffId)}, ${shift.startDate}`
+          : `Unassign shift ${operation.shiftId}`;
       }
     }
   }
@@ -58,6 +79,26 @@ export function PlanList({
             </li>
           ))}
         </ul>
+      )}
+      {uncovered.created.length + uncovered.existing.length > 0 && (
+        <div className="warning">
+          <p>
+            After this plan,{" "}
+            {uncovered.created.length + uncovered.existing.length} shift
+            {uncovered.created.length + uncovered.existing.length === 1
+              ? ""
+              : "s"}{" "}
+            will stay uncovered ({uncovered.created.length} from this plan,{" "}
+            {uncovered.existing.length} already). You can still approve.
+          </p>
+          <ul>
+            {uncovered.created.map(({ shift }) => (
+              <li key={shift.id}>
+                {shift.startDate} · {codeOf.get(shift.shiftTypeId)}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       <button type="button" onClick={onApprove} disabled={plan.length === 0}>
         Approve plan
