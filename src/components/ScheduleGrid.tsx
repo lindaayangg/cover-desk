@@ -43,14 +43,37 @@ export function ScheduleGrid({
     () => datesBetween(schedule.start, schedule.end),
     [schedule.start, schedule.end],
   );
-  const staff = useMemo(
-    () => [...schedule.staff].sort((a, b) => a.name.localeCompare(b.name)),
-    [schedule.staff],
-  );
+  // Groups appear in the order the labels are declared.
+  const groups = useMemo(() => {
+    const byName = [...schedule.staff].sort((a, b) =>
+      a.name.localeCompare(b.name),
+    );
+    return Object.entries(EMPLOYMENT_LABELS)
+      .map(([type, label]) => ({
+        label,
+        members: byName.filter((person) => person.employmentType === type),
+      }))
+      .filter((group) => group.members.length > 0);
+  }, [schedule.staff]);
   const typeById = useMemo(
     () => new Map(schedule.shiftTypes.map((t) => [t.id, t])),
     [schedule.shiftTypes],
   );
+
+  const stationsByStaff = useMemo(() => {
+    const qualified = schedule.staffStations
+      .filter((q) => q.status === "qualified")
+      .sort((a, b) => a.stationCode.localeCompare(b.stationCode));
+    return new Map(
+      schedule.staff.map((person) => [
+        person.id,
+        qualified
+          .filter((q) => q.staffId === person.id)
+          .map((q) => q.stationCode)
+          .join(" · "),
+      ]),
+    );
+  }, [schedule.staff, schedule.staffStations]);
 
   return (
     <table className="grid">
@@ -114,75 +137,86 @@ export function ScheduleGrid({
             ))}
           </tr>
         )}
-        {staff.map((person) => (
-          <tr key={person.id}>
-            <th scope="row" className="grid-staff">
-              <span>{person.name}</span>
-              <small>{EMPLOYMENT_LABELS[person.employmentType]}</small>
-            </th>
-            {days.map((date) => {
-              const items = cells.get(cellKey(person.id, date)) ?? [];
-              const leave = findLeave(schedule.leave, person.id, date);
-              const isSelected =
-                selected?.staffId === person.id && selected.date === date;
-              const summary = [
-                ...items.map((item) => {
-                  const type = typeById.get(item.shift.shiftTypeId)!;
-                  return `${type.code} ${shiftTimes(type)} ${STATE_LABELS[item.state]}`.trim();
-                }),
-                leave ? LEAVE_LABELS[leave.type] : "",
-              ]
-                .filter(Boolean)
-                .join(", ");
-
-              return (
-                <td
-                  key={date}
-                  data-weekend={isWeekend(date)}
-                  data-week-start={formatWeekday(date) === "Sat"}
-                  data-selected={isSelected}
-                >
-                  <button
-                    type="button"
-                    className="cell"
-                    aria-label={`${person.name}, ${formatLongDate(date)}: ${summary || "empty"}`}
-                    aria-haspopup="dialog"
-                    onClick={(e) =>
-                      onSelect(
-                        { staffId: person.id, date },
-                        e.currentTarget.getBoundingClientRect(),
-                      )
-                    }
-                  >
-                    {items.map((item) => {
-                      const type = typeById.get(item.shift.shiftTypeId)!;
-                      return (
-                        <span
-                          key={item.shift.id}
-                          className="shift"
-                          data-state={item.state}
-                          data-station={type.stationCode}
-                        >
-                          <strong>{type.code}</strong>
-                          <span>{shiftTimes(type)}</span>
-                          {item.state !== "normal" && (
-                            <em>{STATE_LABELS[item.state]}</em>
-                          )}
-                        </span>
-                      );
-                    })}
-                    {leave && (
-                      <span className="leave" data-planned={leave.id < 0}>
-                        {LEAVE_LABELS[leave.type]}
-                      </span>
-                    )}
-                  </button>
-                </td>
-              );
-            })}
-          </tr>
-        ))}
       </tbody>
+      {groups.map((group) => (
+        <tbody key={group.label}>
+          <tr className="grid-group">
+            <th scope="rowgroup" colSpan={days.length + 1}>
+              <span>{group.label}</span>
+            </th>
+          </tr>
+          {group.members.map((person) => (
+            <tr key={person.id}>
+              <th scope="row" className="grid-staff">
+                <span>{person.name}</span>
+                <small className="grid-stations">
+                  {stationsByStaff.get(person.id) || "No qualified stations"}
+                </small>
+              </th>
+              {days.map((date) => {
+                const items = cells.get(cellKey(person.id, date)) ?? [];
+                const leave = findLeave(schedule.leave, person.id, date);
+                const isSelected =
+                  selected?.staffId === person.id && selected.date === date;
+                const summary = [
+                  ...items.map((item) => {
+                    const type = typeById.get(item.shift.shiftTypeId)!;
+                    return `${type.code} ${shiftTimes(type)} ${STATE_LABELS[item.state]}`.trim();
+                  }),
+                  leave ? LEAVE_LABELS[leave.type] : "",
+                ]
+                  .filter(Boolean)
+                  .join(", ");
+
+                return (
+                  <td
+                    key={date}
+                    data-weekend={isWeekend(date)}
+                    data-week-start={formatWeekday(date) === "Sat"}
+                    data-selected={isSelected}
+                  >
+                    <button
+                      type="button"
+                      className="cell"
+                      aria-label={`${person.name}, ${formatLongDate(date)}: ${summary || "empty"}`}
+                      aria-haspopup="dialog"
+                      onClick={(e) =>
+                        onSelect(
+                          { staffId: person.id, date },
+                          e.currentTarget.getBoundingClientRect(),
+                        )
+                      }
+                    >
+                      {items.map((item) => {
+                        const type = typeById.get(item.shift.shiftTypeId)!;
+                        return (
+                          <span
+                            key={item.shift.id}
+                            className="shift"
+                            data-state={item.state}
+                            data-station={type.stationCode}
+                          >
+                            <strong>{type.code}</strong>
+                            <span>{shiftTimes(type)}</span>
+                            {item.state !== "normal" && (
+                              <em>{STATE_LABELS[item.state]}</em>
+                            )}
+                          </span>
+                        );
+                      })}
+                      {leave && (
+                        <span className="leave" data-planned={leave.id < 0}>
+                          {LEAVE_LABELS[leave.type]}
+                        </span>
+                      )}
+                    </button>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      ))}
     </table>
   );
 }

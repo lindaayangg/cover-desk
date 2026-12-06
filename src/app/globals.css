@@ -267,6 +267,25 @@ button {
   font-weight: 400;
 }
 
+.grid-staff .grid-stations {
+  display: block;
+  line-height: 1.35;
+}
+
+.grid .grid-group th {
+  padding: 6px 12px;
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  font-size: 14px;
+  text-align: left;
+}
+
+/* The heading cell spans every day, so only its label can stay in view. */
+.grid-group span {
+  position: sticky;
+  left: 12px;
+}
+
 .grid-day {
   min-width: 104px;
   padding: 6px 4px !important;
@@ -290,6 +309,12 @@ button {
   font-size: 13px;
 }
 
+/* A percentage height only resolves inside a table cell that declares one; the
+   row still grows to fit its tallest cell. */
+.grid td {
+  height: 1px;
+}
+
 .grid td[data-selected="true"] {
   outline: 2px solid var(--primary);
   outline-offset: -2px;
@@ -300,6 +325,7 @@ button {
   flex-direction: column;
   gap: 3px;
   width: 100%;
+  height: 100%;
   min-height: 60px;
   padding: 4px;
   border: 0;
