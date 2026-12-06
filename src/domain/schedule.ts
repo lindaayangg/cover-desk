@@ -8,7 +8,7 @@ function toIso(ms: number) {
   return new Date(ms).toISOString().slice(0, 10);
 }
 
-function windowFor(date: string, length: number) {
+function computeWindow(date: string, length: number) {
   const days = Math.floor(
     (Date.parse(`${date}T00:00:00Z`) - Date.parse(`${ANCHOR}T00:00:00Z`)) /
       DAY_MS,
@@ -19,7 +19,8 @@ function windowFor(date: string, length: number) {
   return { start: toIso(startMs), end: toIso(startMs + (length - 1) * DAY_MS) };
 }
 
-export const scheduleFor = (date: string) => windowFor(date, PERIOD_DAYS);
+export const computePayPeriod = (date: string) =>
+  computeWindow(date, PERIOD_DAYS);
 
 // Saturday to Friday. A period is exactly two of these.
-export const weekFor = (date: string) => windowFor(date, 7);
+export const computeWeek = (date: string) => computeWindow(date, 7);

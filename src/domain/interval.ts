@@ -7,7 +7,7 @@ const MINUTE_MS = 60_000;
 const HOUR_MS = 60 * MINUTE_MS;
 
 // A shift that runs past midnight simply ends the next day.
-export function shiftInterval(
+export function computeShiftInterval(
   startDate: string,
   shiftType: Pick<ShiftType, "startTime" | "lengthMinutes">,
 ): Interval {

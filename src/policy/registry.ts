@@ -1,15 +1,15 @@
-import { leaveOn } from "@/domain/gaps";
+import { findLeave } from "@/domain/gaps";
 import { hoursBetween, overlaps } from "@/domain/interval";
-import { scheduleFor, weekFor } from "@/domain/schedule";
+import { computePayPeriod, computeWeek } from "@/domain/schedule";
 import type { Context } from "./context";
 import type { Facts } from "./types";
 
-const within = (date: string, range: { start: string; end: string }) =>
+const isWithin = (date: string, range: { start: string; end: string }) =>
   date >= range.start && date <= range.end;
 
 export const registry = {
   onLeave: (c) =>
-    !!leaveOn(c.schedule.leave, c.candidate.id, c.target.startDate),
+    !!findLeave(c.schedule.leave, c.candidate.id, c.target.startDate),
 
   alreadyBooked: (c) =>
     c.existingShifts.some((s) => overlaps(s.interval, c.target.interval)),
@@ -32,9 +32,9 @@ export const registry = {
 
   // Break time counts as worked.
   weekHours: (c) => {
-    const week = weekFor(c.target.startDate);
+    const week = computeWeek(c.target.startDate);
     const minutes = c.existingShifts
-      .filter((o) => within(o.startDate, week))
+      .filter((o) => isWithin(o.startDate, week))
       .reduce(
         (sum, o) => sum + o.shiftType.lengthMinutes,
         c.shiftType.lengthMinutes,
@@ -43,9 +43,9 @@ export const registry = {
   },
 
   periodShifts: (c) => {
-    const period = scheduleFor(c.target.startDate);
+    const period = computePayPeriod(c.target.startDate);
     return (
-      c.existingShifts.filter((o) => within(o.startDate, period)).length + 1
+      c.existingShifts.filter((o) => isWithin(o.startDate, period)).length + 1
     );
   },
 

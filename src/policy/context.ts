@@ -1,4 +1,4 @@
-import { shiftInterval, type Interval } from "@/domain/interval";
+import { computeShiftInterval, type Interval } from "@/domain/interval";
 import type { Target } from "@/domain/plan";
 import type { Schedule, ShiftType, Staff } from "@/types/schedule";
 
@@ -22,7 +22,7 @@ export type Context = {
   }[];
 };
 
-function resolve(schedule: Schedule, target: Target) {
+function resolveTarget(schedule: Schedule, target: Target) {
   if (!("shiftId" in target)) return { slot: target, existingId: undefined };
   const row = schedule.shifts.find((s) => s.id === target.shiftId);
   if (!row) throw new Error(`Unknown shift ${target.shiftId}`);
@@ -38,7 +38,7 @@ export function buildContext(
   candidate: Staff,
   requested: Target,
 ): Context {
-  const { slot, existingId } = resolve(schedule, requested);
+  const { slot, existingId } = resolveTarget(schedule, requested);
   const shiftType = schedule.shiftTypes.find((t) => t.id === slot.shiftTypeId);
   if (!shiftType) throw new Error(`Unknown shift type ${slot.shiftTypeId}`);
 
@@ -50,14 +50,17 @@ export function buildContext(
       return {
         startDate: s.startDate,
         shiftType: type,
-        interval: shiftInterval(s.startDate, type),
+        interval: computeShiftInterval(s.startDate, type),
       };
     });
 
   return {
     schedule,
     candidate,
-    target: { ...slot, interval: shiftInterval(slot.startDate, shiftType) },
+    target: {
+      ...slot,
+      interval: computeShiftInterval(slot.startDate, shiftType),
+    },
     shiftType,
     existingShifts,
   };

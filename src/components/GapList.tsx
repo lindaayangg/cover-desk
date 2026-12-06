@@ -4,7 +4,7 @@ import type { Schedule, Shift } from "@/types/schedule";
 
 const SHOWN = 5;
 
-const day = (date: string) =>
+const formatDay = (date: string) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
     weekday: "short",
     month: "short",
@@ -67,7 +67,7 @@ export function GapList({
           return (
             <li key={shift.id}>
               <strong>
-                {day(shift.startDate)} · {codeOf.get(shift.shiftTypeId)} ·{" "}
+                {formatDay(shift.startDate)} · {codeOf.get(shift.shiftTypeId)} ·{" "}
                 {leave && shift.staffId !== null
                   ? `${nameOf.get(shift.staffId)} is away (${leave.type.replaceAll("_", " ")})`
                   : "nobody assigned"}

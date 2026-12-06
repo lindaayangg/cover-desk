@@ -10,7 +10,9 @@ import {
   primaryKey,
   text,
   time,
+  timestamp,
 } from "drizzle-orm/pg-core";
+import type { Operation } from "@/domain/plan";
 
 export const employmentType = pgEnum("employment_type", [
   "full_time",
@@ -115,3 +117,10 @@ export const leave = pgTable(
     index().on(t.staffId, t.startDate, t.endDate),
   ],
 );
+
+// One row per approved plan, written in the same transaction as the plan.
+export const planLog = pgTable("plan_log", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  appliedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  operations: jsonb().$type<Operation[]>().notNull(),
+});

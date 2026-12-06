@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   applyPlan,
-  coverShift,
-  deleteShift,
+  planCover,
+  planShiftDelete,
   planIndex,
   type Operation,
 } from "./plan";
@@ -134,7 +134,7 @@ test("assigning to an existing shift moves it and resolves its gap", () => {
 });
 
 test("covering a saved shift assigns someone to that shift", () => {
-  assert.deepEqual(coverShift([add], schedule.shifts[0], 3), [add, fill(1, 3)]);
+  assert.deepEqual(planCover([add], schedule.shifts[0], 3), [add, fill(1, 3)]);
 });
 
 test("covering a planned shift swaps it in place so later ids hold", () => {
@@ -144,7 +144,7 @@ test("covering a planned shift swaps it in place so later ids hold", () => {
     { ...assign, staffId: 2, target: slot("2026-12-09") },
   ];
   const planned = applyPlan(schedule, plan).shifts.find((s) => s.id === -1)!;
-  const next = coverShift(plan, planned, 3);
+  const next = planCover(plan, planned, 3);
   assert.equal(next.length, 3);
   assert.deepEqual(next[0], {
     ...assign,
@@ -161,11 +161,11 @@ test("deleting a shift drops the slot and leaves no gap", () => {
 });
 
 test("deleting a real shift adds an operation, a planned one removes it", () => {
-  assert.deepEqual(deleteShift([add], schedule.shifts[0]), [
+  assert.deepEqual(planShiftDelete([add], schedule.shifts[0]), [
     add,
     { kind: "delete_shift", shiftId: 1 },
   ]);
   const plan: Operation[] = [assign, add];
   const planned = applyPlan(schedule, plan).shifts.find((s) => s.id === -1)!;
-  assert.deepEqual(deleteShift(plan, planned), [add]);
+  assert.deepEqual(planShiftDelete(plan, planned), [add]);
 });

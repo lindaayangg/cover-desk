@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { hoursBetween, overlaps, shiftInterval } from "./interval";
+import { hoursBetween, overlaps, computeShiftInterval } from "./interval";
 
 const HOUR = 3_600_000;
 const at = (hour: number) => Date.parse("2026-11-25T00:00:00Z") + hour * HOUR;
 const span = (from: number, to: number) => ({ start: at(from), end: at(to) });
 
 test("a shift that runs past midnight ends the next day", () => {
-  const night = shiftInterval("2026-11-25", {
+  const night = computeShiftInterval("2026-11-25", {
     startTime: "19:00:00",
     lengthMinutes: 720,
   });

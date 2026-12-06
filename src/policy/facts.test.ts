@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { eligibilityFacts, overtimeFacts } from "./facts";
+import { computeEligibilityFacts, computeOvertimeFacts } from "./facts";
 import { ELIGIBILITY_FACTS, OVERTIME_FACTS } from "./types";
 import type { Schedule, ShiftType, Staff } from "@/types/schedule";
 
@@ -58,7 +58,7 @@ const booked = (staffId: number, shiftTypeId: number, startDate: string) => ({
 const target = { shiftId: 1 };
 
 test("a free, qualified person has no obstacles", () => {
-  assert.deepEqual(eligibilityFacts(schedule(), ann, target), {
+  assert.deepEqual(computeEligibilityFacts(schedule(), ann, target), {
     onLeave: false,
     alreadyBooked: false,
     restHours: Infinity,
@@ -73,15 +73,18 @@ test("leave covers the target's start date, both ends inclusive", () => {
       leave: [{ id: 1, staffId: 1, type: "off", startDate, endDate }],
     });
   assert.equal(
-    eligibilityFacts(leave("2026-11-25", "2026-11-25"), ann, target).onLeave,
+    computeEligibilityFacts(leave("2026-11-25", "2026-11-25"), ann, target)
+      .onLeave,
     true,
   );
   assert.equal(
-    eligibilityFacts(leave("2026-11-20", "2026-11-26"), ann, target).onLeave,
+    computeEligibilityFacts(leave("2026-11-20", "2026-11-26"), ann, target)
+      .onLeave,
     true,
   );
   assert.equal(
-    eligibilityFacts(leave("2026-11-26", "2026-11-27"), ann, target).onLeave,
+    computeEligibilityFacts(leave("2026-11-26", "2026-11-27"), ann, target)
+      .onLeave,
     false,
   );
 });
@@ -98,28 +101,37 @@ test("someone else's leave does not count", () => {
       },
     ],
   });
-  assert.equal(eligibilityFacts(s, ann, target).onLeave, false);
+  assert.equal(computeEligibilityFacts(s, ann, target).onLeave, false);
 });
 
 test("a station with no row is unknown, an excluded row is excluded", () => {
   assert.equal(
-    eligibilityFacts(schedule(), bo, target).stationStatus,
+    computeEligibilityFacts(schedule(), bo, target).stationStatus,
     "unknown",
   );
   const s = schedule({
     staffStations: [{ staffId: 2, stationCode: "ct", status: "excluded" }],
   });
-  assert.equal(eligibilityFacts(s, bo, target).stationStatus, "excluded");
+  assert.equal(
+    computeEligibilityFacts(s, bo, target).stationStatus,
+    "excluded",
+  );
 });
 
 test("already booked means a true time overlap", () => {
   // The previous night shift runs 19:00 to 07:00 and ends as the day shift starts.
   const touching = schedule({ shifts: [booked(1, 2, "2026-11-24")] });
-  assert.equal(eligibilityFacts(touching, ann, target).alreadyBooked, false);
-  assert.equal(eligibilityFacts(touching, ann, target).restHours, 0);
+  assert.equal(
+    computeEligibilityFacts(touching, ann, target).alreadyBooked,
+    false,
+  );
+  assert.equal(computeEligibilityFacts(touching, ann, target).restHours, 0);
 
   const overlapping = schedule({ shifts: [booked(1, 1, "2026-11-25")] });
-  assert.equal(eligibilityFacts(overlapping, ann, target).alreadyBooked, true);
+  assert.equal(
+    computeEligibilityFacts(overlapping, ann, target).alreadyBooked,
+    true,
+  );
 });
 
 test("rest is the smaller of the gap before and the gap after", () => {
@@ -128,13 +140,13 @@ test("rest is the smaller of the gap before and the gap after", () => {
   const s = schedule({
     shifts: [booked(1, 1, "2026-11-24"), booked(1, 2, "2026-11-25")],
   });
-  assert.equal(eligibilityFacts(s, ann, target).restHours, 4);
+  assert.equal(computeEligibilityFacts(s, ann, target).restHours, 4);
 });
 
 test("shifts just outside the period still count for rest", () => {
   const first = { shiftId: 2 };
   const s = schedule({ borderShifts: [booked(1, 2, "2026-11-20")] });
-  assert.equal(eligibilityFacts(s, ann, first).restHours, 0);
+  assert.equal(computeEligibilityFacts(s, ann, first).restHours, 0);
 });
 
 test("week hours add this shift to the Saturday-to-Friday week, breaks included", () => {
@@ -146,7 +158,7 @@ test("week hours add this shift to the Saturday-to-Friday week, breaks included"
       booked(2, 2, "2026-11-24"), // someone else
     ],
   });
-  assert.equal(overtimeFacts(s, ann, target).weekHours, 20);
+  assert.equal(computeOvertimeFacts(s, ann, target).weekHours, 20);
 });
 
 test("period shifts count the shifts in the period plus this one", () => {
@@ -158,21 +170,23 @@ test("period shifts count the shifts in the period plus this one", () => {
     ],
     borderShifts: [booked(2, 1, "2026-12-05")],
   });
-  assert.equal(overtimeFacts(s, bo, target).periodShifts, 3);
+  assert.equal(computeOvertimeFacts(s, bo, target).periodShifts, 3);
 });
 
 test("an unknown shift is an error", () => {
-  assert.throws(() => eligibilityFacts(schedule(), ann, { shiftId: 99 }));
-  assert.throws(() => overtimeFacts(schedule(), ann, { shiftId: 99 }));
+  assert.throws(() =>
+    computeEligibilityFacts(schedule(), ann, { shiftId: 99 }),
+  );
+  assert.throws(() => computeOvertimeFacts(schedule(), ann, { shiftId: 99 }));
 });
 
 test("each step computes exactly its own facts", () => {
   assert.deepEqual(
-    Object.keys(eligibilityFacts(schedule(), ann, target)).sort(),
+    Object.keys(computeEligibilityFacts(schedule(), ann, target)).sort(),
     [...ELIGIBILITY_FACTS].sort(),
   );
   assert.deepEqual(
-    Object.keys(overtimeFacts(schedule(), ann, target)).sort(),
+    Object.keys(computeOvertimeFacts(schedule(), ann, target)).sort(),
     [...OVERTIME_FACTS].sort(),
   );
 });
@@ -181,7 +195,10 @@ test("a candidate who holds the shift now is not blocked by it", () => {
   const s = schedule({
     shifts: [{ id: 50, staffId: 1, shiftTypeId: 1, startDate: "2026-11-25" }],
   });
-  assert.equal(eligibilityFacts(s, ann, { shiftId: 50 }).alreadyBooked, false);
+  assert.equal(
+    computeEligibilityFacts(s, ann, { shiftId: 50 }).alreadyBooked,
+    false,
+  );
 });
 
 test("a new shift with no row gives the same facts as the equivalent existing one", () => {
@@ -190,16 +207,19 @@ test("a new shift with no row gives the same facts as the equivalent existing on
   });
   const slot = { shiftTypeId: 1, startDate: "2026-11-25" };
   assert.deepEqual(
-    eligibilityFacts(s, ann, slot),
-    eligibilityFacts(s, ann, target),
+    computeEligibilityFacts(s, ann, slot),
+    computeEligibilityFacts(s, ann, target),
   );
-  assert.deepEqual(overtimeFacts(s, ann, slot), overtimeFacts(s, ann, target));
+  assert.deepEqual(
+    computeOvertimeFacts(s, ann, slot),
+    computeOvertimeFacts(s, ann, target),
+  );
 });
 
 test("a new shift is blocked by what the candidate already works", () => {
   const s = schedule({ shifts: [booked(1, 1, "2026-11-25")] });
   assert.equal(
-    eligibilityFacts(s, ann, { shiftTypeId: 1, startDate: "2026-11-25" })
+    computeEligibilityFacts(s, ann, { shiftTypeId: 1, startDate: "2026-11-25" })
       .alreadyBooked,
     true,
   );
@@ -207,7 +227,7 @@ test("a new shift is blocked by what the candidate already works", () => {
 
 test("an unknown shift type in a new shift is an error", () => {
   assert.throws(() =>
-    eligibilityFacts(schedule(), ann, {
+    computeEligibilityFacts(schedule(), ann, {
       shiftTypeId: 99,
       startDate: "2026-11-25",
     }),
@@ -216,7 +236,7 @@ test("an unknown shift type in a new shift is an error", () => {
 
 test("an overlapping shift is a booking clash, not also a rest problem", () => {
   const s = schedule({ shifts: [booked(1, 1, "2026-11-25")] });
-  const facts = eligibilityFacts(s, ann, target);
+  const facts = computeEligibilityFacts(s, ann, target);
   assert.equal(facts.alreadyBooked, true);
   assert.equal(facts.restHours, Infinity);
 });
