@@ -174,26 +174,15 @@ function Menu({
                 Remove
               </button>
             ) : state !== "normal" ? null : (
-              <span className="editor-actions-inline">
-                <button
-                  type="button"
-                  className="btn btn-danger"
-                  onClick={done(() =>
-                    onAdd({ kind: "unassign_shift", shiftId: shift.id }),
-                  )}
-                >
-                  Unassign
-                </button>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={done(() =>
-                    onAdd({ kind: "delete_shift", shiftId: shift.id }),
-                  )}
-                >
-                  Delete
-                </button>
-              </span>
+              <button
+                type="button"
+                className="btn btn-danger"
+                onClick={done(() =>
+                  onAdd({ kind: "unassign_shift", shiftId: shift.id }),
+                )}
+              >
+                Unassign
+              </button>
             )}
           </section>
         );
