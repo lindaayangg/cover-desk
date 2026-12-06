@@ -4,7 +4,7 @@ import type { Leave, Schedule, Staff } from "@/types/schedule";
 
 export type Cell = {
   shiftCodes: string[];
-  leaveType: Leave["type"] | null;
+  leave: Leave | null;
   // Someone is rostered on a day they are away.
   uncovered: boolean;
 };
@@ -26,11 +26,11 @@ export function buildGrid(schedule: Schedule): Grid {
       const shiftCodes = shifts
         .filter((s) => s.startDate === day)
         .map((s) => codeOf.get(s.shiftTypeId)!);
-      const leaveType = leaveOn(schedule.leave, staff.id, day)?.type ?? null;
+      const leave = leaveOn(schedule.leave, staff.id, day) ?? null;
       return {
         shiftCodes,
-        leaveType,
-        uncovered: shiftCodes.length > 0 && leaveType !== null,
+        leave,
+        uncovered: shiftCodes.length > 0 && leave !== null,
       };
     });
     return { staff, cells };

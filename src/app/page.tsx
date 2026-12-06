@@ -1,4 +1,5 @@
-import { ScheduleTable } from "@/components/ScheduleTable";
+import { Desk } from "@/components/Desk";
+import { leaveType } from "@/server/db/schema";
 import { getSchedule } from "@/server/services/schedule";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +23,7 @@ export default async function Home() {
       <p>
         Pay period {formatDay(schedule.start)} – {formatDay(schedule.end)}
       </p>
-      <ScheduleTable schedule={schedule} />
+      <Desk schedule={schedule} leaveTypes={leaveType.enumValues} />
     </main>
   );
 }

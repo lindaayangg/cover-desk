@@ -59,8 +59,8 @@ test("cells carry shift codes and leave", () => {
     [["CT-1"], ["CT-1"], []],
   );
   assert.deepEqual(
-    ann.cells.map((c) => c.leaveType),
-    [null, "vacation", "vacation"],
+    ann.cells.map((c) => c.leave?.id ?? null),
+    [null, 1, 1],
   );
 });
 
