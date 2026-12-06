@@ -8,8 +8,7 @@ type ShiftInput = {
 };
 
 type ParseResult =
-  | { ok: true; value: ShiftInput }
-  | { ok: false; errors: string[] };
+  { ok: true; value: ShiftInput } | { ok: false; errors: string[] };
 
 export function parseShift(input: Record<string, unknown>): ParseResult {
   const errors: string[] = [];

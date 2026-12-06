@@ -12,8 +12,7 @@ type LeaveInput = {
 };
 
 type ParseResult =
-  | { ok: true; value: LeaveInput }
-  | { ok: false; errors: string[] };
+  { ok: true; value: LeaveInput } | { ok: false; errors: string[] };
 
 export function parseLeave(input: Record<string, unknown>): ParseResult {
   const errors: string[] = [];

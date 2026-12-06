@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { scheduleFor } from "./schedule";
+import { scheduleFor, weekFor } from "./schedule";
 
 test("a period runs Saturday to the Friday 13 days later", () => {
   assert.deepEqual(scheduleFor("2026-11-21"), {
@@ -23,6 +23,21 @@ test("the next day starts the next period", () => {
 test("dates before the anchor still land in a Saturday-start period", () => {
   assert.deepEqual(scheduleFor("2026-11-20"), {
     start: "2026-11-07",
+    end: "2026-11-20",
+  });
+});
+
+test("a week runs Saturday to Friday and two weeks make a period", () => {
+  assert.deepEqual(weekFor("2026-11-21"), {
+    start: "2026-11-21",
+    end: "2026-11-27",
+  });
+  assert.deepEqual(weekFor("2026-12-04"), {
+    start: "2026-11-28",
+    end: "2026-12-04",
+  });
+  assert.deepEqual(weekFor("2026-11-20"), {
+    start: "2026-11-14",
     end: "2026-11-20",
   });
 });

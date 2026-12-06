@@ -3,6 +3,7 @@
 Hospital scheduling tool for one user: the scheduling manager of an **imaging department** (X-ray, CT, mammography, etc.; ~60 staff). When someone is absent it finds the uncovered shifts, works out who can cover them under the department's rules, ranks the options (regular time before overtime), and she approves. Nothing changes until she approves, and every applied change is logged.
 
 ## Why this exists
+
 The manager builds the schedule entirely by hand. On a bad day several people are out at once, and for each gap she has to work out in her head who is qualified, who is available, and how many hours each person has already worked, all within the hospital's budget. Departments like imaging can't run without cover, so this is stressful and time-critical. Cover Desk takes that mental checklist off her: it does the checking and ranking, and she makes the final call. Design for someone under pressure who needs to trust the answer.
 
 ## Status

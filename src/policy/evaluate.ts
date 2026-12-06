@@ -1,0 +1,51 @@
+import { eligibilityRules } from "./rules/eligibility";
+import { overtimeRules } from "./rules/overtime";
+import type {
+  Condition,
+  Eligibility,
+  EligibilityFacts,
+  Overtime,
+  OvertimeFacts,
+  Rule,
+} from "./types";
+
+function holds<F>(condition: Condition<F>, facts: F) {
+  const actual = facts[condition.fact];
+  const { op, value } = condition;
+  switch (op) {
+    case "eq":
+      return actual === value;
+    case "lt":
+      return (actual as number) < (value as number);
+    case "lte":
+      return (actual as number) <= (value as number);
+    case "gt":
+      return (actual as number) > (value as number);
+    case "gte":
+      return (actual as number) >= (value as number);
+  }
+}
+
+export function matching<F, Outcome extends string>(
+  rules: Rule<F, Outcome>[],
+  facts: F,
+) {
+  return rules.filter((rule) =>
+    rule.when.every((condition) => holds(condition, facts)),
+  );
+}
+
+export function checkEligibility(facts: EligibilityFacts): Eligibility {
+  const reasons = matching(eligibilityRules, facts);
+  const status = reasons.some((r) => r.outcome === "blocked")
+    ? "blocked"
+    : reasons.length
+      ? "needs_approval"
+      : "ok";
+  return { status, reasons };
+}
+
+export function checkOvertime(facts: OvertimeFacts): Overtime {
+  const reasons = matching(overtimeRules, facts);
+  return { overtime: reasons.length > 0, reasons };
+}

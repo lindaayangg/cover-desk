@@ -9,6 +9,9 @@ export async function insertShift(row: typeof shift.$inferInsert) {
 }
 
 export async function deleteShift(id: number) {
-  const [removed] = await getDb().delete(shift).where(eq(shift.id, id)).returning();
+  const [removed] = await getDb()
+    .delete(shift)
+    .where(eq(shift.id, id))
+    .returning();
   return removed;
 }

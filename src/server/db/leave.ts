@@ -9,6 +9,9 @@ export async function insertLeave(row: typeof leave.$inferInsert) {
 }
 
 export async function deleteLeave(id: number) {
-  const [removed] = await getDb().delete(leave).where(eq(leave.id, id)).returning();
+  const [removed] = await getDb()
+    .delete(leave)
+    .where(eq(leave.id, id))
+    .returning();
   return removed;
 }
