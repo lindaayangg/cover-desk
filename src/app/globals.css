@@ -207,6 +207,7 @@ button {
 }
 
 .grid {
+  width: 100%;
   border-collapse: separate;
   border-spacing: 0;
 }
@@ -239,8 +240,9 @@ button {
   position: sticky;
   left: 0;
   z-index: 1;
-  min-width: 170px;
-  max-width: 170px;
+  width: 200px;
+  min-width: 200px;
+  max-width: 200px;
   padding: 6px 12px !important;
   text-align: left;
   background: var(--surface) !important;
