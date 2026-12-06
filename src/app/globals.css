@@ -105,6 +105,12 @@ button {
   border-bottom: 1px solid var(--line);
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .brand h1 {
   font-size: 20px;
   line-height: 1.1;

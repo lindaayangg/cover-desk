@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Desk } from "@/components/Desk";
 import { formatFullDate } from "@/components/format";
+import { Logo } from "@/components/Logo";
 import { addDays, isCalendarDate } from "@/lib/dates";
 import { getSchedule } from "@/server/services/schedule";
 
@@ -22,8 +23,11 @@ export default async function Home({
     <div className="shell">
       <header className="topbar">
         <div className="brand">
-          <h1>Cover Desk</h1>
-          <p>Imaging department</p>
+          <Logo />
+          <div>
+            <h1>Cover Desk</h1>
+            <p>Imaging department</p>
+          </div>
         </div>
         <nav className="period" aria-label="Pay period">
           <Link href={`/?date=${previous}`} aria-label="Previous period">
