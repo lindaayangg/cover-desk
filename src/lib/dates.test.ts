@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addDays, datesBetween, isCalendarDate } from "./dates";
+import { addDays, datesBetween, isCalendarDate, isWeekend } from "./dates";
 
 test("accepts real dates, including a leap day", () => {
   assert.equal(isCalendarDate("2026-03-02"), true);
@@ -33,4 +33,11 @@ test("datesBetween lists every day, both ends included", () => {
     "2026-12-02",
   ]);
   assert.deepEqual(datesBetween("2026-12-01", "2026-12-01"), ["2026-12-01"]);
+});
+
+test("isWeekend is Saturday and Sunday only", () => {
+  assert.equal(isWeekend("2026-12-04"), false);
+  assert.equal(isWeekend("2026-12-05"), true);
+  assert.equal(isWeekend("2026-12-06"), true);
+  assert.equal(isWeekend("2026-12-07"), false);
 });

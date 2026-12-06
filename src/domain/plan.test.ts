@@ -62,4 +62,41 @@ test("removing existing leave takes it out", () => {
 test("the original schedule is not changed", () => {
   applyPlan(schedule, [add, { kind: "remove_leave", leaveId: 7 }]);
   assert.equal(schedule.leave.length, 1);
+  assert.equal(schedule.shifts.length, 1);
+});
+
+const assign: Operation = {
+  kind: "assign_shift",
+  staffId: 3,
+  shiftTypeId: 1,
+  startDate: "2026-12-08",
+};
+
+test("an assigned shift appears with a negative id and no extra fields", () => {
+  const next = applyPlan(schedule, [add, assign]);
+  assert.deepEqual(next.shifts.at(-1), {
+    id: -2,
+    staffId: 3,
+    shiftTypeId: 1,
+    startDate: "2026-12-08",
+  });
+  assert.equal(planIndex(next.shifts.at(-1)!), 1);
+});
+
+test("removing a shift takes it out and resolves its gap", () => {
+  const withLeave = applyPlan(schedule, [add]);
+  assert.equal(findGaps(withLeave).length, 1);
+  const next = applyPlan(schedule, [add, { kind: "remove_shift", shiftId: 1 }]);
+  assert.deepEqual(next.shifts, []);
+  assert.deepEqual(findGaps(next), []);
+});
+
+test("an assigned shift on a leave day is a gap", () => {
+  const next = applyPlan(schedule, [
+    { ...assign, staffId: 2, startDate: "2026-12-06" },
+  ]);
+  assert.deepEqual(
+    findGaps(next).map((g) => g.shift.id),
+    [-1],
+  );
 });
