@@ -89,7 +89,9 @@ test("someone blocked from a shift cannot be put on it", () => {
 test("each step sees the ones before it", () => {
   assert.deepEqual(
     checkPlan(schedule, [book(3, "2026-12-09"), book(3, "2026-12-09")]),
-    ["Step 2: Bo Test cannot take CT-1 on 2026-12-09: Already booked"],
+    [
+      "Step 2: Bo Test cannot take CT-1 on 2026-12-09: Overlaps a shift they already work",
+    ],
   );
 });
 

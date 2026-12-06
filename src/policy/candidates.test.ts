@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { rankCandidates } from "./candidates";
+import {
+  hasStationRecord,
+  overlappingShifts,
+  rankCandidates,
+} from "./candidates";
 import type { Schedule, Shift } from "@/types/schedule";
 
 const day = (id: number, staffId: number | null, startDate: string): Shift => ({
@@ -118,4 +122,42 @@ test("a new slot with no shift row works the same way", () => {
   );
   const ben = ranked.find((c) => c.staff.name === "Ben Busy")!;
   assert.equal(ben.eligibility.status, "blocked", "already booked that day");
+});
+
+test("a station counts as recorded for qualified and excluded, not for missing", () => {
+  const [, zed, , , cal] = schedule.staff;
+  const withExcluded: Schedule = {
+    ...schedule,
+    staffStations: [
+      ...schedule.staffStations,
+      { staffId: 5, stationCode: "MRI", status: "excluded" },
+    ],
+  };
+  assert.equal(hasStationRecord(schedule, zed, "CT"), true);
+  assert.equal(hasStationRecord(schedule, zed, "MRI"), false);
+  assert.equal(hasStationRecord(schedule, cal, "CT"), false);
+  assert.equal(hasStationRecord(withExcluded, cal, "MRI"), true);
+});
+
+test("overlapping shifts names the shift that is in the way", () => {
+  const ben = schedule.staff[3];
+  const clashes = overlappingShifts(schedule, ben, {
+    shiftTypeId: 1,
+    startDate: "2026-12-05",
+  });
+  assert.deepEqual(
+    clashes.map((c) => [c.startDate, c.shiftType.code]),
+    [["2026-12-05", "CT-1"]],
+  );
+});
+
+test("a free day and a touching shift have no overlaps", () => {
+  const ben = schedule.staff[3];
+  assert.deepEqual(
+    overlappingShifts(schedule, ben, {
+      shiftTypeId: 1,
+      startDate: "2026-12-12",
+    }),
+    [],
+  );
 });

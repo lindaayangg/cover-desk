@@ -3,7 +3,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { findLeave } from "@/domain/gaps";
 import { planIndex, type Operation } from "@/domain/plan";
-import { assess, tier } from "@/policy/candidates";
+import {
+  assess,
+  hasStationRecord,
+  overlappingShifts,
+  tier,
+} from "@/policy/candidates";
 import type { CellItem } from "@/components/cells";
 import {
   EMPLOYMENT_LABELS,
@@ -354,7 +359,11 @@ function AssignList({
   const options = useMemo(() => {
     const dayType = isWeekend(date) ? "weekend" : "weekday";
     return schedule.shiftTypes
-      .filter((t) => t.dayType === dayType)
+      .filter(
+        (t) =>
+          t.dayType === dayType &&
+          hasStationRecord(schedule, staff, t.stationCode),
+      )
       .map((type) => ({
         type,
         assessment: assess(schedule, staff, {
@@ -410,14 +419,28 @@ function AssignList({
         <details className="blocked">
           <summary>Not eligible ({blocked.length})</summary>
           <dl>
-            {blocked.map(({ type, assessment }) => (
-              <div key={type.id}>
-                <dt>
-                  {type.code} <span>{shiftTimes(type)}</span>
-                </dt>
-                <dd>{blockedReasons(assessment).join(" · ")}</dd>
-              </div>
-            ))}
+            {blocked.map(({ type, assessment }) => {
+              const clashes = overlappingShifts(schedule, staff, {
+                shiftTypeId: type.id,
+                startDate: date,
+              });
+              return (
+                <div key={type.id}>
+                  <dt>
+                    {type.code} <span>{shiftTimes(type)}</span>
+                  </dt>
+                  <dd>{blockedReasons(assessment).join(" · ")}</dd>
+                  {clashes.map((c) => (
+                    <dd key={`${c.startDate}-${c.shiftType.id}`}>
+                      <span>
+                        Clashes with {c.shiftType.code}{" "}
+                        {formatLongDate(c.startDate)} {shiftTimes(c.shiftType)}
+                      </span>
+                    </dd>
+                  ))}
+                </div>
+              );
+            })}
           </dl>
         </details>
       )}

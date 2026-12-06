@@ -1,4 +1,6 @@
 import type { Target } from "@/domain/plan";
+import { overlaps } from "@/domain/interval";
+import { buildContext } from "./context";
 import { checkEligibility, checkOvertime } from "./evaluate";
 import { computeEligibilityFacts, computeOvertimeFacts } from "./facts";
 import type { Eligibility, Overtime } from "./types";
@@ -7,6 +9,31 @@ import type { Schedule, Staff } from "@/types/schedule";
 export type Assessment = { eligibility: Eligibility; overtime: Overtime };
 
 export type Candidate = Assessment & { staff: Staff };
+
+// Whether anything is recorded about this person and station, qualified or
+// excluded. Shifts at a station with no record are not offered at all.
+export function hasStationRecord(
+  schedule: Schedule,
+  staff: Staff,
+  stationCode: string,
+) {
+  return schedule.staffStations.some(
+    (q) => q.staffId === staff.id && q.stationCode === stationCode,
+  );
+}
+
+// The person's existing shifts that run at the same time as the target, so the
+// manager can see which one is in the way.
+export function overlappingShifts(
+  schedule: Schedule,
+  staff: Staff,
+  target: Target,
+) {
+  const context = buildContext(schedule, staff, target);
+  return context.existingShifts.filter((s) =>
+    overlaps(s.interval, context.target.interval),
+  );
+}
 
 // Overtime only matters for people who can cover at all.
 export function assess(

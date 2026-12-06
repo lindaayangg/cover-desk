@@ -9,7 +9,7 @@ export const eligibilityRules: EligibilityRule[] = [
   },
   {
     id: "already_booked",
-    label: "Already booked",
+    label: "Overlaps a shift they already work",
     outcome: "blocked",
     when: [{ fact: "alreadyBooked", op: "eq", value: true }],
   },
