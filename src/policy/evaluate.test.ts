@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkEligibility, checkOvertime, matching } from "./evaluate";
+import { checkEligibility, checkOvertime, findMatchingRules } from "./evaluate";
 import type { EligibilityFacts, OvertimeFacts, Rule } from "./types";
 
 type F = { a: number; b: boolean };
@@ -20,19 +20,21 @@ test("a rule applies only when all its conditions hold", () => {
     rule("none", []),
   ];
   assert.deepEqual(
-    matching(rules, { a: 2, b: false }).map((r) => r.id),
+    findMatchingRules(rules, { a: 2, b: false }).map((r) => r.id),
     ["none"],
   );
   assert.deepEqual(
-    matching(rules, { a: 2, b: true }).map((r) => r.id),
+    findMatchingRules(rules, { a: 2, b: true }).map((r) => r.id),
     ["both", "none"],
   );
 });
 
 test("each comparison treats its boundary correctly", () => {
   const ids = (op: "lt" | "lte" | "gt" | "gte") =>
-    matching([rule(op, [{ fact: "a", op, value: 5 }])], { a: 5, b: false })
-      .length;
+    findMatchingRules([rule(op, [{ fact: "a", op, value: 5 }])], {
+      a: 5,
+      b: false,
+    }).length;
   assert.deepEqual(
     [ids("lt"), ids("lte"), ids("gt"), ids("gte")],
     [0, 1, 0, 1],

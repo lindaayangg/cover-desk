@@ -1,6 +1,6 @@
 import type { Target } from "@/domain/plan";
 import { checkEligibility, checkOvertime } from "./evaluate";
-import { eligibilityFacts, overtimeFacts } from "./facts";
+import { computeEligibilityFacts, computeOvertimeFacts } from "./facts";
 import type { OvertimeRule } from "./types";
 import type { Schedule, Staff } from "@/types/schedule";
 
@@ -18,13 +18,14 @@ export function computeCandidates(
   return schedule.staff
     .filter(
       (staff) =>
-        checkEligibility(eligibilityFacts(schedule, staff, target)).status ===
-        "ok",
+        checkEligibility(computeEligibilityFacts(schedule, staff, target))
+          .status === "ok",
     )
     .map((staff) => ({
       staff,
-      overtimeReasons: checkOvertime(overtimeFacts(schedule, staff, target))
-        .reasons,
+      overtimeReasons: checkOvertime(
+        computeOvertimeFacts(schedule, staff, target),
+      ).reasons,
     }))
     .sort(
       (a, b) =>

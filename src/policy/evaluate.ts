@@ -9,7 +9,7 @@ import type {
   Rule,
 } from "./types";
 
-function holds<F>(condition: Condition<F>, facts: F) {
+function isMet<F>(condition: Condition<F>, facts: F) {
   const actual = facts[condition.fact];
   const { op, value } = condition;
   switch (op) {
@@ -26,17 +26,17 @@ function holds<F>(condition: Condition<F>, facts: F) {
   }
 }
 
-export function matching<F, Outcome extends string>(
+export function findMatchingRules<F, Outcome extends string>(
   rules: Rule<F, Outcome>[],
   facts: F,
 ) {
   return rules.filter((rule) =>
-    rule.when.every((condition) => holds(condition, facts)),
+    rule.when.every((condition) => isMet(condition, facts)),
   );
 }
 
 export function checkEligibility(facts: EligibilityFacts): Eligibility {
-  const reasons = matching(eligibilityRules, facts);
+  const reasons = findMatchingRules(eligibilityRules, facts);
   const status = reasons.some((r) => r.outcome === "blocked")
     ? "blocked"
     : reasons.length
@@ -46,6 +46,6 @@ export function checkEligibility(facts: EligibilityFacts): Eligibility {
 }
 
 export function checkOvertime(facts: OvertimeFacts): Overtime {
-  const reasons = matching(overtimeRules, facts);
+  const reasons = findMatchingRules(overtimeRules, facts);
   return { overtime: reasons.length > 0, reasons };
 }

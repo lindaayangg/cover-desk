@@ -31,14 +31,14 @@ export async function loadScheduleRows(start: string, end: string) {
         .from(leave)
         .where(and(lte(leave.startDate, end), gte(leave.endDate, start))),
     ]);
-  const inPeriod = (s: { startDate: string }) =>
+  const isInPeriod = (s: { startDate: string }) =>
     s.startDate >= start && s.startDate <= end;
   return {
     staff: staffRows,
     staffStations,
     shiftTypes,
-    shifts: wideShifts.filter(inPeriod),
-    borderShifts: wideShifts.filter((s) => !inPeriod(s)),
+    shifts: wideShifts.filter(isInPeriod),
+    borderShifts: wideShifts.filter((s) => !isInPeriod(s)),
     leave: leaves,
   };
 }

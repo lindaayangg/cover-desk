@@ -88,7 +88,7 @@ export function applyPlan(schedule: Schedule, plan: Operation[]): Schedule {
 }
 
 // The plan after choosing someone to cover a gap.
-export function coverShift(
+export function planCover(
   plan: Operation[],
   shift: Shift,
   staffId: number,
@@ -116,7 +116,7 @@ export function coverShift(
 
 // The plan after deciding a shift is not needed. A shift that is only planned
 // is simply dropped from the plan.
-export function deleteShift(plan: Operation[], shift: Shift): Operation[] {
+export function planShiftDelete(plan: Operation[], shift: Shift): Operation[] {
   const index = planIndex(shift);
   return index === null
     ? [...plan, { kind: "delete_shift", shiftId: shift.id }]

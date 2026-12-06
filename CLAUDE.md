@@ -62,6 +62,7 @@ Skeleton with a database connection. Placeholder home page, `/api/health`, and a
 - Prefer server components and route handlers; add client components only when interactivity needs them.
 - Keep secrets in environment variables (Vercel project settings / `.env.local`), never in the repo.
 - Small, focused commits.
+- **Naming:** functions start with a verb that says what they return: `parseX` (untrusted input to typed), `computeX` (pure derivation), `findX` (lookup, may be absent), `checkX` (validation), `isX` (predicate), `buildX`, `applyX`, `loadX`/`getX` (reads), `insertX`/`deleteX` (database writes). No `xFor`, `xWith`, `xOf` suffix names, and no bare nouns as functions.
 
 ## Layout
 

@@ -1,5 +1,5 @@
 import { datesBetween } from "@/lib/dates";
-import { leaveOn } from "@/domain/gaps";
+import { findLeave } from "@/domain/gaps";
 import type { Leave, Schedule, Staff } from "@/types/schedule";
 
 export type Cell = {
@@ -28,7 +28,7 @@ export function buildGrid(schedule: Schedule): Grid {
       const dayShifts = shifts
         .filter((s) => s.startDate === day)
         .map((s) => ({ id: s.id, code: codeOf.get(s.shiftTypeId)! }));
-      const leave = leaveOn(schedule.leave, staff.id, day) ?? null;
+      const leave = findLeave(schedule.leave, staff.id, day) ?? null;
       return {
         shifts: dayShifts,
         leave,

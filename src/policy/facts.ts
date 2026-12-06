@@ -5,7 +5,7 @@ import { ELIGIBILITY_FACTS, OVERTIME_FACTS } from "./types";
 import type { EligibilityFacts, Facts, OvertimeFacts } from "./types";
 import type { Schedule, Staff } from "@/types/schedule";
 
-function compute<K extends keyof Facts>(
+function computeFacts<K extends keyof Facts>(
   keys: readonly K[],
   schedule: Schedule,
   candidate: Staff,
@@ -17,14 +17,15 @@ function compute<K extends keyof Facts>(
   ) as Pick<Facts, K>;
 }
 
-export const eligibilityFacts = (
+export const computeEligibilityFacts = (
   schedule: Schedule,
   candidate: Staff,
   target: Target,
-): EligibilityFacts => compute(ELIGIBILITY_FACTS, schedule, candidate, target);
+): EligibilityFacts =>
+  computeFacts(ELIGIBILITY_FACTS, schedule, candidate, target);
 
-export const overtimeFacts = (
+export const computeOvertimeFacts = (
   schedule: Schedule,
   candidate: Staff,
   target: Target,
-): OvertimeFacts => compute(OVERTIME_FACTS, schedule, candidate, target);
+): OvertimeFacts => computeFacts(OVERTIME_FACTS, schedule, candidate, target);

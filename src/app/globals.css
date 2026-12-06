@@ -100,3 +100,7 @@ body {
 .warning {
   color: #8a5a00;
 }
+
+.plan-errors {
+  color: #b00020;
+}

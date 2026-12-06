@@ -1,7 +1,7 @@
 import type { Leave, Schedule, Shift } from "@/types/schedule";
 
 // Leave is whole days, both ends inclusive.
-export const leaveOn = (leave: Leave[], staffId: number, date: string) =>
+export const findLeave = (leave: Leave[], staffId: number, date: string) =>
   leave.find(
     (l) => l.staffId === staffId && l.startDate <= date && date <= l.endDate,
   );
@@ -25,7 +25,7 @@ export function findGaps(schedule: Schedule): Gap[] {
   return schedule.shifts
     .flatMap((shift): Gap[] => {
       if (shift.staffId === null) return [{ shift, leave: null }];
-      const leave = leaveOn(schedule.leave, shift.staffId, shift.startDate);
+      const leave = findLeave(schedule.leave, shift.staffId, shift.startDate);
       return leave ? [{ shift, leave }] : [];
     })
     .sort(

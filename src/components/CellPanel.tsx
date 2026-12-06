@@ -6,7 +6,7 @@ import { planIndex, type Operation } from "@/domain/plan";
 import { isWeekend } from "@/lib/dates";
 import type { Leave, ShiftType, Staff } from "@/types/schedule";
 
-const label = (value: string) =>
+const humanize = (value: string) =>
   value.charAt(0).toUpperCase() + value.slice(1).replaceAll("_", " ");
 
 type Props = {
@@ -114,7 +114,7 @@ export function CellPanel({
               Shift…
             </option>
             {groups.map((group) => (
-              <optgroup key={group} label={label(group)}>
+              <optgroup key={group} label={humanize(group)}>
                 {shiftTypes
                   .filter((t) => t.dayType === group)
                   .map((t) => (
@@ -131,7 +131,8 @@ export function CellPanel({
 
       {cell.leave ? (
         <span>
-          {label(cell.leave.type)} {cell.leave.startDate} – {cell.leave.endDate}
+          {humanize(cell.leave.type)} {cell.leave.startDate} –{" "}
+          {cell.leave.endDate}
           {leavePlan !== null && " (planned)"}{" "}
           <button
             type="button"
@@ -153,7 +154,7 @@ export function CellPanel({
           >
             {leaveTypes.map((t) => (
               <option key={t} value={t}>
-                {label(t)}
+                {humanize(t)}
               </option>
             ))}
           </select>

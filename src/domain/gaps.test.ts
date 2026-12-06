@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { classifyGaps, findGaps, leaveOn } from "./gaps";
+import { classifyGaps, findGaps, findLeave } from "./gaps";
 import type { Leave, Schedule } from "@/types/schedule";
 
 const leave = (
@@ -28,13 +28,13 @@ const shift = (id: number, staffId: number, startDate: string) => ({
   startDate,
 });
 
-test("leaveOn includes both ends and ignores other people", () => {
+test("findLeave includes both ends and ignores other people", () => {
   const rows = [leave(1, 1, "2026-12-06", "2026-12-07")];
-  assert.equal(leaveOn(rows, 1, "2026-12-05"), undefined);
-  assert.equal(leaveOn(rows, 1, "2026-12-06"), rows[0]);
-  assert.equal(leaveOn(rows, 1, "2026-12-07"), rows[0]);
-  assert.equal(leaveOn(rows, 1, "2026-12-08"), undefined);
-  assert.equal(leaveOn(rows, 2, "2026-12-06"), undefined);
+  assert.equal(findLeave(rows, 1, "2026-12-05"), undefined);
+  assert.equal(findLeave(rows, 1, "2026-12-06"), rows[0]);
+  assert.equal(findLeave(rows, 1, "2026-12-07"), rows[0]);
+  assert.equal(findLeave(rows, 1, "2026-12-08"), undefined);
+  assert.equal(findLeave(rows, 2, "2026-12-06"), undefined);
 });
 
 test("no leave means no gaps", () => {

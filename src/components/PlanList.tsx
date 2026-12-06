@@ -2,7 +2,7 @@ import type { Gap } from "@/domain/gaps";
 import type { Operation } from "@/domain/plan";
 import type { Schedule } from "@/types/schedule";
 
-const range = (start: string, end: string) =>
+const formatRange = (start: string, end: string) =>
   start === end ? start : `${start} – ${end}`;
 
 export function PlanList({
@@ -11,7 +11,9 @@ export function PlanList({
   uncovered,
   onDiscard,
   onApprove,
+  approving,
   notice,
+  errors,
 }: {
   // The saved schedule, so a removal can say which leave it removes.
   schedule: Schedule;
@@ -20,7 +22,10 @@ export function PlanList({
   uncovered: { created: Gap[]; existing: Gap[] };
   onDiscard: (index: number) => void;
   onApprove: () => void;
+  approving: boolean;
   notice: string | null;
+  // Why the server refused the plan; nothing was saved.
+  errors: string[];
 }) {
   const nameOf = new Map(schedule.staff.map((s) => [s.id, s.name]));
   const codeOf = new Map(schedule.shiftTypes.map((t) => [t.id, t.code]));
@@ -31,11 +36,11 @@ export function PlanList({
   function describe(operation: Operation) {
     switch (operation.kind) {
       case "add_leave":
-        return `Add ${operation.type.replaceAll("_", " ")}: ${nameOf.get(operation.staffId)}, ${range(operation.startDate, operation.endDate)}`;
+        return `Add ${operation.type.replaceAll("_", " ")}: ${nameOf.get(operation.staffId)}, ${formatRange(operation.startDate, operation.endDate)}`;
       case "remove_leave": {
         const leave = schedule.leave.find((l) => l.id === operation.leaveId);
         return leave
-          ? `Remove ${leave.type.replaceAll("_", " ")}: ${nameOf.get(leave.staffId)}, ${range(leave.startDate, leave.endDate)}`
+          ? `Remove ${leave.type.replaceAll("_", " ")}: ${nameOf.get(leave.staffId)}, ${formatRange(leave.startDate, leave.endDate)}`
           : `Remove leave ${operation.leaveId}`;
       }
       case "assign_shift": {
@@ -100,10 +105,21 @@ export function PlanList({
           </ul>
         </div>
       )}
-      <button type="button" onClick={onApprove} disabled={plan.length === 0}>
-        Approve plan
+      <button
+        type="button"
+        onClick={onApprove}
+        disabled={plan.length === 0 || approving}
+      >
+        {approving ? "Approving…" : "Approve plan"}
       </button>
       {notice && <p role="status">{notice}</p>}
+      {errors.length > 0 && (
+        <ul role="alert" className="plan-errors">
+          {errors.map((e) => (
+            <li key={e}>{e}</li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

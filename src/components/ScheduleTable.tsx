@@ -16,7 +16,7 @@ const LEAVE_LABEL = {
   other: "LV",
 } as const;
 
-function heading(date: string) {
+function formatHeading(date: string) {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
     weekday: "short",
     day: "numeric",
@@ -60,7 +60,7 @@ export function ScheduleTable({
                   scope="col"
                   className={isWeekend(day) ? "weekend" : undefined}
                 >
-                  {heading(day)}
+                  {formatHeading(day)}
                 </th>
               ))}
             </tr>
