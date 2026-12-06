@@ -1,6 +1,8 @@
+import { findLeave } from "@/domain/gaps";
 import { applyPlan, type Operation } from "@/domain/plan";
 import { checkEligibility } from "./evaluate";
 import { computeEligibilityFacts } from "./facts";
+import { isWeekend } from "@/lib/dates";
 import type { Schedule } from "@/types/schedule";
 
 const isInPeriod = (schedule: Schedule, date: string) =>
@@ -42,13 +44,25 @@ function checkProblems(current: Schedule, operation: Operation) {
       if ("shiftId" in target) {
         const shift = current.shifts.find((s) => s.id === target.shiftId);
         if (!shift) return "that shift is not in this pay period";
+        if (
+          shift.staffId !== null &&
+          !findLeave(current.leave, shift.staffId, shift.startDate)
+        ) {
+          return "that shift is already covered; unassign it first";
+        }
         code = findShiftCode(shift.shiftTypeId);
         date = shift.startDate;
       } else {
-        code = findShiftCode(target.shiftTypeId);
-        if (!code) return "unknown shift type";
+        const type = current.shiftTypes.find(
+          (t) => t.id === target.shiftTypeId,
+        );
+        if (!type) return "unknown shift type";
+        code = type.code;
         if (!isInPeriod(current, target.startDate)) {
           return "shift must be within this pay period";
+        }
+        if ((type.dayType === "weekend") !== isWeekend(target.startDate)) {
+          return `${type.code} is a ${type.dayType} shift, not for ${target.startDate}`;
         }
         date = target.startDate;
       }

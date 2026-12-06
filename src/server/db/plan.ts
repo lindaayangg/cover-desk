@@ -1,10 +1,14 @@
 import "server-only";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
+import type { PgDatabase } from "drizzle-orm/pg-core";
 import type { Operation } from "@/domain/plan";
-import { getDb } from "@/server/db";
+import { runTransaction } from "@/server/db";
+import { fingerprintSql } from "@/server/db/schedule";
+import type * as schema from "@/server/db/schema";
 import { leave, planLog, shift } from "@/server/db/schema";
 
-type Db = ReturnType<typeof getDb>;
+// Any Postgres client or transaction: the statements are only built here.
+type Db = PgDatabase<any, typeof schema>;
 
 // One statement per operation, in plan order.
 export function planStatements(db: Db, plan: Operation[]) {
@@ -39,11 +43,27 @@ export function planStatements(db: Db, plan: Operation[]) {
   });
 }
 
-// The log row and every operation succeed together or not at all.
-export async function persistPlan(plan: Operation[]) {
-  const db = getDb();
-  await db.batch([
-    db.insert(planLog).values({ operations: plan }),
-    ...planStatements(db, plan),
-  ]);
+export class ScheduleChangedError extends Error {
+  constructor() {
+    super("The schedule changed while you were approving");
+  }
+}
+
+type Snapshot = { start: string; end: string; fingerprint: string };
+
+// One transaction: take a lock so approvals queue up, refuse if the period no
+// longer matches what the plan was checked against, then write the log row and
+// every operation. Any failure rolls all of it back.
+export async function persistPlan(plan: Operation[], snapshot: Snapshot) {
+  await runTransaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(7001)`);
+    const { rows } = await tx.execute<{ digest: string }>(
+      fingerprintSql(snapshot.start, snapshot.end),
+    );
+    if (rows[0].digest !== snapshot.fingerprint) {
+      throw new ScheduleChangedError();
+    }
+    await tx.insert(planLog).values({ operations: plan });
+    for (const statement of planStatements(tx, plan)) await statement;
+  });
 }

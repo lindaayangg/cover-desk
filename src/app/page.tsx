@@ -3,7 +3,7 @@ import { Desk } from "@/components/Desk";
 import { formatFullDate } from "@/components/format";
 import { Logo } from "@/components/Logo";
 import { addDays, isCalendarDate } from "@/lib/dates";
-import { getSchedule } from "@/server/services/schedule";
+import { getSchedule, InvalidScheduleError } from "@/server/services/schedule";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +15,12 @@ export default async function Home({
   searchParams: Promise<{ date?: string }>;
 }) {
   const { date } = await searchParams;
-  const schedule = await getSchedule(isCalendarDate(date) ? date : today());
+  const schedule = await getSchedule(
+    isCalendarDate(date) ? date : today(),
+  ).catch((e) => {
+    if (e instanceof InvalidScheduleError) return getSchedule(today());
+    throw e;
+  });
   const previous = addDays(schedule.start, -1);
   const next = addDays(schedule.end, 1);
 

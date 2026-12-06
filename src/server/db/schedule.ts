@@ -1,5 +1,5 @@
 import "server-only";
-import { and, gte, lte } from "drizzle-orm";
+import { and, gte, lte, sql } from "drizzle-orm";
 import { getDb } from "@/server/db";
 import { addDays } from "@/lib/dates";
 import {
@@ -41,4 +41,24 @@ export async function loadScheduleRows(start: string, end: string) {
     borderShifts: wideShifts.filter((s) => !isInPeriod(s)),
     leave: leaves,
   };
+}
+
+// A short digest of every shift and leave row the period's checks depend on.
+// Cover is only saved if it is unchanged, so two approvals cannot both win.
+export const fingerprintSql = (start: string, end: string) => sql`
+  select md5(coalesce(string_agg(r, ',' order by r), '')) as digest from (
+    select 's' || id || ':' || coalesce(staff_id::text, '') || ':' ||
+      shift_type_id || ':' || start_date as r
+    from shift
+    where start_date >= (${start}::date - 1) and start_date <= (${end}::date + 1)
+    union all
+    select 'l' || id || ':' || staff_id || ':' || type || ':' || start_date ||
+      ':' || end_date
+    from leave
+    where start_date <= ${end}::date and end_date >= ${start}::date
+  ) t`;
+
+export async function loadFingerprint(start: string, end: string) {
+  const result = await getDb().execute(fingerprintSql(start, end));
+  return (result.rows[0] as { digest: string }).digest;
 }
