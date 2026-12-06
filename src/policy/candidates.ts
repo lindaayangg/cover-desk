@@ -1,36 +1,46 @@
 import type { Target } from "@/domain/plan";
 import { checkEligibility, checkOvertime } from "./evaluate";
 import { computeEligibilityFacts, computeOvertimeFacts } from "./facts";
-import type { OvertimeRule } from "./types";
+import type { Eligibility, Overtime } from "./types";
 import type { Schedule, Staff } from "@/types/schedule";
 
-export type Candidate = {
-  staff: Staff;
-  // Why covering would put them into overtime; empty means regular time.
-  overtimeReasons: OvertimeRule[];
-};
+export type Assessment = { eligibility: Eligibility; overtime: Overtime };
 
-// Everyone who may cover the shift, regular time before overtime, then by name.
-export function computeCandidates(
+export type Candidate = Assessment & { staff: Staff };
+
+// Overtime only matters for people who can cover at all.
+export function assess(
+  schedule: Schedule,
+  staff: Staff,
+  target: Target,
+): Assessment {
+  const eligibility = checkEligibility(
+    computeEligibilityFacts(schedule, staff, target),
+  );
+  const overtime =
+    eligibility.status === "blocked"
+      ? { overtime: false, reasons: [] }
+      : checkOvertime(computeOvertimeFacts(schedule, staff, target));
+  return { eligibility, overtime };
+}
+
+// Regular time before overtime, no approval before approval, blocked last.
+export function tier({ eligibility, overtime }: Assessment) {
+  if (eligibility.status === "blocked") return 4;
+  return (overtime.overtime ? 2 : 0) + (eligibility.status === "ok" ? 0 : 1);
+}
+
+// Everyone except the current owner, best cover first, then by name. Blocked
+// people come last so the manager can see why they are out.
+export function rankCandidates(
   schedule: Schedule,
   target: Target,
+  excludeStaffId: number | null,
 ): Candidate[] {
   return schedule.staff
-    .filter(
-      (staff) =>
-        checkEligibility(computeEligibilityFacts(schedule, staff, target))
-          .status === "ok",
-    )
-    .map((staff) => ({
-      staff,
-      overtimeReasons: checkOvertime(
-        computeOvertimeFacts(schedule, staff, target),
-      ).reasons,
-    }))
+    .filter((s) => s.id !== excludeStaffId)
+    .map((staff) => ({ staff, ...assess(schedule, staff, target) }))
     .sort(
-      (a, b) =>
-        Number(a.overtimeReasons.length > 0) -
-          Number(b.overtimeReasons.length > 0) ||
-        a.staff.name.localeCompare(b.staff.name),
+      (a, b) => tier(a) - tier(b) || a.staff.name.localeCompare(b.staff.name),
     );
 }

@@ -1,105 +1,101 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { computeCandidates } from "./candidates";
-import type { Schedule } from "@/types/schedule";
+import { rankCandidates } from "./candidates";
+import type { Schedule, Shift } from "@/types/schedule";
 
-const person = (
-  id: number,
-  name: string,
-  employmentType: Schedule["staff"][number]["employmentType"] = "full_time",
-) => ({ id, name, employmentType });
-
-const qualified = (staffId: number) => ({
+const day = (id: number, staffId: number | null, startDate: string): Shift => ({
+  id,
   staffId,
-  stationCode: "CT",
-  status: "qualified" as const,
+  shiftTypeId: 1,
+  startDate,
 });
-
-// Mon 2026-12-07 CT-1 is Zed's shift and Zed is on leave. The week runs Sat-Fri.
-const weekdays = ["2026-12-05", "2026-12-06", "2026-12-08", "2026-12-09"];
 
 const schedule: Schedule = {
   start: "2026-12-05",
   end: "2026-12-18",
   staff: [
-    person(1, "Zed Test"),
-    person(2, "Ann Test"),
-    person(3, "Cy Test"),
-    person(4, "Bo Test"),
-    person(5, "Di Test"),
-    person(6, "Ed Test", "student"),
-    person(7, "Fay Test"),
+    { id: 1, name: "Away", employmentType: "full_time" },
+    { id: 2, name: "Zed Regular", employmentType: "full_time" },
+    { id: 3, name: "Amy Student", employmentType: "student" },
+    { id: 4, name: "Ben Busy", employmentType: "full_time" },
+    { id: 5, name: "Cal Unknown", employmentType: "full_time" },
+    { id: 6, name: "Fay Leave", employmentType: "full_time" },
   ],
-  staffStations: [2, 3, 4, 6, 7].map(qualified),
   shiftTypes: [
     {
       id: 1,
       code: "CT-1",
       stationCode: "CT",
       dayType: "weekday",
-      startTime: "07:00",
+      startTime: "08:00:00",
       lengthMinutes: 480,
       breaks: [],
     },
   ],
+  staffStations: [1, 2, 3, 4, 6].map((staffId) => ({
+    staffId,
+    stationCode: "CT",
+    status: "qualified" as const,
+  })),
+  // Away's shift is the one to cover. Ben already works five days that week,
+  // so one more is over 40 hours.
   shifts: [
-    { id: 1, staffId: 1, shiftTypeId: 1, startDate: "2026-12-07" },
-    ...[...weekdays, "2026-12-10"].map((startDate, i) => ({
-      id: 10 + i,
-      staffId: 2,
-      shiftTypeId: 1,
-      startDate,
-    })),
+    day(1, 1, "2026-12-10"),
+    ...[5, 6, 7, 8, 9].map((d) => day(d, 4, `2026-12-0${d}`)),
   ],
   borderShifts: [],
   leave: [
     {
       id: 1,
-      staffId: 1,
+      staffId: 6,
       type: "vacation",
-      startDate: "2026-12-07",
-      endDate: "2026-12-07",
-    },
-    {
-      id: 2,
-      staffId: 7,
-      type: "vacation",
-      startDate: "2026-12-07",
-      endDate: "2026-12-07",
+      startDate: "2026-12-10",
+      endDate: "2026-12-10",
     },
   ],
 };
 
-const names = (s: Schedule) =>
-  computeCandidates(s, { shiftId: 1 }).map((c) => c.staff.name);
+const target = { shiftId: 1 };
+const rank = (s: Schedule = schedule) => rankCandidates(s, target, 1);
 
-test("regular time comes before overtime, then by name", () => {
-  const ranked = computeCandidates(schedule, { shiftId: 1 });
+test("regular time ranks before approval, then overtime, then blocked", () => {
   assert.deepEqual(
-    ranked.map((c) => [c.staff.name, c.overtimeReasons.length > 0]),
+    rank().map((c) => [
+      c.staff.name,
+      c.eligibility.status,
+      c.overtime.overtime,
+    ]),
     [
-      ["Bo Test", false],
-      ["Cy Test", false],
-      ["Ann Test", true],
+      ["Zed Regular", "ok", false],
+      ["Amy Student", "needs_approval", false],
+      ["Ben Busy", "ok", true],
+      ["Cal Unknown", "blocked", false],
+      ["Fay Leave", "blocked", false],
     ],
   );
-  assert.equal(ranked[2].overtimeReasons[0].id, "overtime_week");
 });
 
-test("anyone blocked or needing approval is left out", () => {
-  const all = names(schedule);
-  assert.ok(!all.includes("Zed Test"), "owner is on leave");
-  assert.ok(!all.includes("Fay Test"), "on leave");
-  assert.ok(!all.includes("Di Test"), "no station record");
-  assert.ok(!all.includes("Ed Test"), "student needs approval");
+test("the person being replaced is never a candidate", () => {
+  assert.ok(rank().every((c) => c.staff.id !== 1));
 });
 
-test("the shift being filled is not double-booking its own assignee", () => {
-  const withBo = {
+test("blocked candidates say why", () => {
+  const unknown = rank().find((c) => c.staff.name === "Cal Unknown")!;
+  assert.deepEqual(
+    unknown.eligibility.reasons.map((r) => r.id),
+    ["station_unknown"],
+  );
+});
+
+test("someone already on the shift is not double-booked by it", () => {
+  const withZed = {
     ...schedule,
-    shifts: schedule.shifts.map((s) => (s.id === 1 ? { ...s, staffId: 4 } : s)),
+    shifts: schedule.shifts.map((s) => (s.id === 1 ? { ...s, staffId: 2 } : s)),
   };
-  assert.ok(names(withBo).includes("Bo Test"));
+  const zed = rankCandidates(withZed, target, null).find(
+    (c) => c.staff.name === "Zed Regular",
+  );
+  assert.equal(zed?.eligibility.status, "ok");
 });
 
 test("an open shift has candidates too", () => {
@@ -109,13 +105,17 @@ test("an open shift has candidates too", () => {
       s.id === 1 ? { ...s, staffId: null } : s,
     ),
   };
-  assert.deepEqual(names(open), ["Bo Test", "Cy Test", "Ann Test"]);
+  const ranked = rankCandidates(open, target, null);
+  assert.equal(ranked[0].staff.name, "Away");
+  assert.equal(ranked.length, schedule.staff.length);
 });
 
 test("a new slot with no shift row works the same way", () => {
-  const ranked = computeCandidates(schedule, {
-    shiftTypeId: 1,
-    startDate: "2026-12-08",
-  });
-  assert.ok(!ranked.some((c) => c.staff.name === "Ann Test"), "already booked");
+  const ranked = rankCandidates(
+    schedule,
+    { shiftTypeId: 1, startDate: "2026-12-08" },
+    null,
+  );
+  const ben = ranked.find((c) => c.staff.name === "Ben Busy")!;
+  assert.equal(ben.eligibility.status, "blocked", "already booked that day");
 });
