@@ -240,3 +240,24 @@ test("an overlapping shift is a booking clash, not also a rest problem", () => {
   assert.equal(facts.alreadyBooked, true);
   assert.equal(facts.restHours, Infinity);
 });
+
+test("shifts on days the candidate is away are not counted as booked, rest or hours", () => {
+  // Ann works the night shift on the 24th (to 07:00 on the 25th) but is away
+  // on the 24th, so she is free for the 07:00 shift on the 25th.
+  const s = schedule({
+    shifts: [{ id: 9, staffId: 1, shiftTypeId: 2, startDate: "2026-11-24" }],
+    leave: [
+      {
+        id: 1,
+        staffId: 1,
+        type: "off",
+        startDate: "2026-11-24",
+        endDate: "2026-11-24",
+      },
+    ],
+  });
+  const eligibility = computeEligibilityFacts(s, ann, { shiftId: 1 });
+  assert.equal(eligibility.alreadyBooked, false);
+  assert.equal(eligibility.restHours, Infinity);
+  assert.equal(computeOvertimeFacts(s, ann, { shiftId: 1 }).weekHours, 8);
+});

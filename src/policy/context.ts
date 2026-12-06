@@ -1,3 +1,4 @@
+import { findLeave } from "@/domain/gaps";
 import { computeShiftInterval, type Interval } from "@/domain/interval";
 import type { Target } from "@/domain/plan";
 import type { Schedule, ShiftType, Staff } from "@/types/schedule";
@@ -14,7 +15,8 @@ export type Context = {
     interval: Interval;
   };
   shiftType: ShiftType;
-  // The candidate's other shifts, excluding the one being filled.
+  // The candidate's other shifts that they will actually work: not the one
+  // being filled, and not ones that fall on a day they are away.
   existingShifts: {
     startDate: string;
     shiftType: ShiftType;
@@ -44,7 +46,12 @@ export function buildContext(
 
   const typeOf = new Map(schedule.shiftTypes.map((t) => [t.id, t]));
   const existingShifts = [...schedule.shifts, ...schedule.borderShifts]
-    .filter((s) => s.staffId === candidate.id && s.id !== existingId)
+    .filter(
+      (s) =>
+        s.staffId === candidate.id &&
+        s.id !== existingId &&
+        !findLeave(schedule.leave, candidate.id, s.startDate),
+    )
     .map((s) => {
       const type = typeOf.get(s.shiftTypeId)!;
       return {

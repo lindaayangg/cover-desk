@@ -147,3 +147,21 @@ test("dates outside the pay period are rejected", () => {
     1,
   );
 });
+
+test("a shift someone is still working cannot be taken without unassigning it", () => {
+  const covered = { ...schedule, leave: [] };
+  assert.deepEqual(checkPlan(covered, [fill(1, 3)]), [
+    "Step 1: that shift is already covered; unassign it first",
+  ]);
+  assert.deepEqual(
+    checkPlan(covered, [{ kind: "unassign_shift", shiftId: 1 }, fill(1, 3)]),
+    [],
+  );
+});
+
+test("a new shift must match the day type of its date", () => {
+  assert.deepEqual(checkPlan(schedule, [book(3, "2026-12-12")]), [
+    "Step 1: CT-1 is a weekday shift, not for 2026-12-12",
+  ]);
+  assert.deepEqual(checkPlan(schedule, [book(3, "2026-12-11")]), []);
+});
