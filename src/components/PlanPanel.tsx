@@ -52,7 +52,7 @@ export function PlanPanel({
       </header>
 
       <div className="plan-scroll">
-        {entries.length === 0 ? (
+        {entries.length === 0 && gaps.length === 0 ? (
           <div className="empty">
             <p>No changes yet.</p>
             <p>
@@ -62,37 +62,39 @@ export function PlanPanel({
           </div>
         ) : (
           <>
-            <section aria-labelledby="changes-title">
-              <h3 id="changes-title" className="section-title">
-                Changes ({entries.length})
-              </h3>
-              <ul className="changes">
-                {entries.map((entry) => {
-                  const { title, detail } = describeOperation(
-                    schedule,
-                    entry.operation,
-                  );
-                  return (
-                    <li key={entry.key}>
-                      <div>
-                        <strong>{title}</strong>
-                        <p>{detail}</p>
-                        {entry.assessment && (
-                          <Notes assessment={entry.assessment} />
-                        )}
-                      </div>
-                      <button
-                        type="button"
-                        className="link-btn"
-                        onClick={entry.onUndo}
-                      >
-                        Undo
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
+            {entries.length > 0 && (
+              <section aria-labelledby="changes-title">
+                <h3 id="changes-title" className="section-title">
+                  Changes ({entries.length})
+                </h3>
+                <ul className="changes">
+                  {entries.map((entry) => {
+                    const { title, detail } = describeOperation(
+                      schedule,
+                      entry.operation,
+                    );
+                    return (
+                      <li key={entry.key}>
+                        <div>
+                          <strong>{title}</strong>
+                          <p>{detail}</p>
+                          {entry.assessment && (
+                            <Notes assessment={entry.assessment} />
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          className="link-btn"
+                          onClick={entry.onUndo}
+                        >
+                          Undo
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
 
             <section aria-labelledby="gaps-title">
               <h3 id="gaps-title" className="section-title">
