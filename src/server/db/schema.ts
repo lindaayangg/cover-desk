@@ -83,6 +83,7 @@ export const shiftType = pgTable(
 );
 
 // start_date is the day the shift begins; an overnight shift ends the next day.
+// A null staff_id is an open shift: it exists but nobody is on it yet.
 export const shift = pgTable(
   "shift",
   {
@@ -90,9 +91,7 @@ export const shift = pgTable(
     shiftTypeId: integer()
       .notNull()
       .references(() => shiftType.id),
-    staffId: integer()
-      .notNull()
-      .references(() => staff.id),
+    staffId: integer().references(() => staff.id),
     startDate: date().notNull(),
   },
   (t) => [index().on(t.staffId, t.startDate), index().on(t.startDate)],

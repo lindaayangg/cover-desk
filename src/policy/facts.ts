@@ -1,4 +1,5 @@
-import { buildContext, type Target } from "./context";
+import type { Target } from "@/domain/plan";
+import { buildContext } from "./context";
 import { registry } from "./registry";
 import { ELIGIBILITY_FACTS, OVERTIME_FACTS } from "./types";
 import type { EligibilityFacts, Facts, OvertimeFacts } from "./types";

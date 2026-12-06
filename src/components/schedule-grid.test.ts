@@ -64,6 +64,23 @@ test("cells carry shift codes and leave", () => {
   );
 });
 
+test("shifts nobody is on are listed by day", () => {
+  const withOpen: Schedule = {
+    ...schedule,
+    shifts: [
+      ...schedule.shifts,
+      { id: 9, staffId: null, shiftTypeId: 1, startDate: "2026-12-07" },
+    ],
+  };
+  const grid = buildGrid(withOpen);
+  assert.deepEqual(grid.open, [[], [], [{ id: 9, code: "CT-1" }]]);
+  assert.ok(
+    grid.rows.every((r) =>
+      r.cells.every((c) => c.shifts.every((s) => s.id !== 9)),
+    ),
+  );
+});
+
 test("a shift on a day of leave is uncovered", () => {
   const [ann] = buildGrid(schedule).rows;
   assert.deepEqual(

@@ -38,7 +38,7 @@ export function ScheduleTable({
   onAdd: (operation: Operation) => void;
   onDiscard: (index: number) => void;
 }) {
-  const { days, rows } = buildGrid(schedule);
+  const { days, rows, open } = buildGrid(schedule);
   const [selected, setSelected] = useState<{
     staffId: number;
     date: string;
@@ -66,6 +66,21 @@ export function ScheduleTable({
             </tr>
           </thead>
           <tbody>
+            {open.some((shifts) => shifts.length > 0) && (
+              <tr>
+                <th scope="row">Open shifts</th>
+                {open.map((shifts, i) => (
+                  <td
+                    key={days[i]}
+                    className={shifts.length > 0 ? "uncovered" : undefined}
+                  >
+                    {shifts.map((shift) => (
+                      <div key={shift.id}>{shift.code}</div>
+                    ))}
+                  </td>
+                ))}
+              </tr>
+            )}
             {rows.map(({ staff, cells }) => (
               <tr key={staff.id}>
                 <th scope="row">{staff.name}</th>

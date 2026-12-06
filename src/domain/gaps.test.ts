@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { findGaps, leaveOn } from "./gaps";
+import { classifyGaps, findGaps, leaveOn } from "./gaps";
 import type { Leave, Schedule } from "@/types/schedule";
 
 const leave = (
@@ -73,6 +73,18 @@ test("gaps are ordered by day, then shift id", () => {
   assert.deepEqual(ids, [3, 4, 5]);
 });
 
+test("a shift nobody is on is a gap with no leave", () => {
+  const open = {
+    id: 1,
+    staffId: null,
+    shiftTypeId: 1,
+    startDate: "2026-12-05",
+  };
+  assert.deepEqual(findGaps({ ...base, shifts: [open] }), [
+    { shift: open, leave: null },
+  ]);
+});
+
 test("border shifts are never gaps", () => {
   assert.deepEqual(
     findGaps({
@@ -81,5 +93,26 @@ test("border shifts are never gaps", () => {
       leave: [leave(1, 1, "2026-12-04", "2026-12-04")],
     }),
     [],
+  );
+});
+
+test("classifyGaps separates new gaps from ones already there", () => {
+  const before: Schedule = {
+    ...base,
+    shifts: [shift(1, 1, "2026-12-06"), shift(2, 2, "2026-12-07")],
+    leave: [leave(1, 1, "2026-12-06", "2026-12-06")],
+  };
+  const after: Schedule = {
+    ...before,
+    leave: [...before.leave, leave(2, 2, "2026-12-07", "2026-12-07")],
+  };
+  const { created, existing } = classifyGaps(before, after);
+  assert.deepEqual(
+    created.map((g) => g.shift.id),
+    [2],
+  );
+  assert.deepEqual(
+    existing.map((g) => g.shift.id),
+    [1],
   );
 });

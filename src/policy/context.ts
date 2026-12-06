@@ -1,11 +1,6 @@
 import { shiftInterval, type Interval } from "@/domain/interval";
+import type { Target } from "@/domain/plan";
 import type { Schedule, ShiftType, Staff } from "@/types/schedule";
-
-type Slot = { shiftTypeId: number; startDate: string };
-
-// The shift to fill: one that already exists (its owner is out, or it is being
-// reassigned) or a new one that has no row yet.
-export type Target = { shiftId: number } | Slot;
 
 // Everything the facts are worked out from, built once per candidate and shift.
 export type Context = {

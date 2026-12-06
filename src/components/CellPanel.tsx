@@ -52,8 +52,7 @@ export function CellPanel({
     act({
       kind: "assign_shift",
       staffId: staff.id,
-      shiftTypeId: Number(data.get("shiftTypeId")),
-      startDate: date,
+      target: { shiftTypeId: Number(data.get("shiftTypeId")), startDate: date },
     });
   }
 
@@ -86,11 +85,19 @@ export function CellPanel({
               onClick={() =>
                 index !== null
                   ? discard(index)
-                  : act({ kind: "remove_shift", shiftId: shift.id })
+                  : act({ kind: "unassign_shift", shiftId: shift.id })
               }
             >
-              {index !== null ? "Discard" : "Remove shift"}
+              {index !== null ? "Discard" : "Unassign"}
             </button>
+            {index === null && (
+              <button
+                type="button"
+                onClick={() => act({ kind: "delete_shift", shiftId: shift.id })}
+              >
+                Delete shift
+              </button>
+            )}
           </span>
         );
       })}

@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { applyPlan, planIndex, type Operation } from "./plan";
+import {
+  applyPlan,
+  coverShift,
+  deleteShift,
+  planIndex,
+  type Operation,
+} from "./plan";
 import { findGaps } from "./gaps";
 import type { Schedule } from "@/types/schedule";
 
@@ -65,12 +71,19 @@ test("the original schedule is not changed", () => {
   assert.equal(schedule.shifts.length, 1);
 });
 
+const slot = (startDate: string) => ({ shiftTypeId: 1, startDate });
+
 const assign: Operation = {
   kind: "assign_shift",
   staffId: 3,
-  shiftTypeId: 1,
-  startDate: "2026-12-08",
+  target: slot("2026-12-08"),
 };
+
+const fill = (shiftId: number, staffId: number): Operation => ({
+  kind: "assign_shift",
+  staffId,
+  target: { shiftId },
+});
 
 test("an assigned shift appears with a negative id and no extra fields", () => {
   const next = applyPlan(schedule, [add, assign]);
@@ -83,20 +96,76 @@ test("an assigned shift appears with a negative id and no extra fields", () => {
   assert.equal(planIndex(next.shifts.at(-1)!), 1);
 });
 
-test("removing a shift takes it out and resolves its gap", () => {
-  const withLeave = applyPlan(schedule, [add]);
-  assert.equal(findGaps(withLeave).length, 1);
-  const next = applyPlan(schedule, [add, { kind: "remove_shift", shiftId: 1 }]);
-  assert.deepEqual(next.shifts, []);
+test("unassigning a shift keeps it open, and an open shift is a gap", () => {
+  assert.deepEqual(findGaps(schedule), []);
+  const next = applyPlan(schedule, [{ kind: "unassign_shift", shiftId: 1 }]);
+  assert.equal(next.shifts[0].staffId, null);
+  assert.deepEqual(
+    findGaps(next).map((g) => [g.shift.id, g.leave]),
+    [[1, null]],
+  );
+});
+
+test("covering an open shift fills it", () => {
+  const next = applyPlan(schedule, [
+    { kind: "unassign_shift", shiftId: 1 },
+    fill(1, 3),
+  ]);
+  assert.equal(next.shifts[0].staffId, 3);
   assert.deepEqual(findGaps(next), []);
 });
 
 test("an assigned shift on a leave day is a gap", () => {
   const next = applyPlan(schedule, [
-    { ...assign, staffId: 2, startDate: "2026-12-06" },
+    { ...assign, staffId: 2, target: slot("2026-12-06") },
   ]);
   assert.deepEqual(
     findGaps(next).map((g) => g.shift.id),
     [-1],
   );
+});
+
+test("assigning to an existing shift moves it and resolves its gap", () => {
+  const withLeave = applyPlan(schedule, [add]);
+  assert.equal(findGaps(withLeave).length, 1);
+  const next = applyPlan(schedule, [add, fill(1, 3)]);
+  assert.equal(next.shifts[0].staffId, 3);
+  assert.deepEqual(findGaps(next), []);
+});
+
+test("covering a saved shift assigns someone to that shift", () => {
+  assert.deepEqual(coverShift([add], schedule.shifts[0], 3), [add, fill(1, 3)]);
+});
+
+test("covering a planned shift swaps it in place so later ids hold", () => {
+  const plan: Operation[] = [
+    { ...assign, staffId: 2 },
+    add,
+    { ...assign, staffId: 2, target: slot("2026-12-09") },
+  ];
+  const planned = applyPlan(schedule, plan).shifts.find((s) => s.id === -1)!;
+  const next = coverShift(plan, planned, 3);
+  assert.equal(next.length, 3);
+  assert.deepEqual(next[0], {
+    ...assign,
+    staffId: 3,
+    target: slot("2026-12-08"),
+  });
+  assert.deepEqual(next.slice(1), plan.slice(1));
+});
+
+test("deleting a shift drops the slot and leaves no gap", () => {
+  const next = applyPlan(schedule, [add, { kind: "delete_shift", shiftId: 1 }]);
+  assert.deepEqual(next.shifts, []);
+  assert.deepEqual(findGaps(next), []);
+});
+
+test("deleting a real shift adds an operation, a planned one removes it", () => {
+  assert.deepEqual(deleteShift([add], schedule.shifts[0]), [
+    add,
+    { kind: "delete_shift", shiftId: 1 },
+  ]);
+  const plan: Operation[] = [assign, add];
+  const planned = applyPlan(schedule, plan).shifts.find((s) => s.id === -1)!;
+  assert.deepEqual(deleteShift(plan, planned), [add]);
 });
