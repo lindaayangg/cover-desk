@@ -3,7 +3,7 @@ import { leaveOn } from "@/domain/gaps";
 import type { Leave, Schedule, Staff } from "@/types/schedule";
 
 export type Cell = {
-  shiftCodes: string[];
+  shifts: { id: number; code: string }[];
   leave: Leave | null;
   // Someone is rostered on a day they are away.
   uncovered: boolean;
@@ -23,14 +23,14 @@ export function buildGrid(schedule: Schedule): Grid {
     const shifts = schedule.shifts.filter((s) => s.staffId === staff.id);
 
     const cells = days.map((day) => {
-      const shiftCodes = shifts
+      const dayShifts = shifts
         .filter((s) => s.startDate === day)
-        .map((s) => codeOf.get(s.shiftTypeId)!);
+        .map((s) => ({ id: s.id, code: codeOf.get(s.shiftTypeId)! }));
       const leave = leaveOn(schedule.leave, staff.id, day) ?? null;
       return {
-        shiftCodes,
+        shifts: dayShifts,
         leave,
-        uncovered: shiftCodes.length > 0 && leave !== null,
+        uncovered: dayShifts.length > 0 && leave !== null,
       };
     });
     return { staff, cells };

@@ -55,8 +55,8 @@ test("one row per person and one cell per day", () => {
 test("cells carry shift codes and leave", () => {
   const [ann] = buildGrid(schedule).rows;
   assert.deepEqual(
-    ann.cells.map((c) => c.shiftCodes),
-    [["CT-1"], ["CT-1"], []],
+    ann.cells.map((c) => c.shifts),
+    [[{ id: 1, code: "CT-1" }], [{ id: 2, code: "CT-1" }], []],
   );
   assert.deepEqual(
     ann.cells.map((c) => c.leave?.id ?? null),
@@ -74,5 +74,5 @@ test("a shift on a day of leave is uncovered", () => {
 
 test("shifts outside the period are not shown", () => {
   const bo = buildGrid(schedule).rows[1];
-  assert.ok(bo.cells.every((c) => c.shiftCodes.length === 0));
+  assert.ok(bo.cells.every((c) => c.shifts.length === 0));
 });

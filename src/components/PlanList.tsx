@@ -19,15 +19,27 @@ export function PlanList({
   notice: string | null;
 }) {
   const nameOf = new Map(schedule.staff.map((s) => [s.id, s.name]));
+  const codeOf = new Map(schedule.shiftTypes.map((t) => [t.id, t.code]));
 
   function describe(operation: Operation) {
-    if (operation.kind === "add_leave") {
-      return `Add ${operation.type.replaceAll("_", " ")}: ${nameOf.get(operation.staffId)}, ${range(operation.startDate, operation.endDate)}`;
+    switch (operation.kind) {
+      case "add_leave":
+        return `Add ${operation.type.replaceAll("_", " ")}: ${nameOf.get(operation.staffId)}, ${range(operation.startDate, operation.endDate)}`;
+      case "remove_leave": {
+        const leave = schedule.leave.find((l) => l.id === operation.leaveId);
+        return leave
+          ? `Remove ${leave.type.replaceAll("_", " ")}: ${nameOf.get(leave.staffId)}, ${range(leave.startDate, leave.endDate)}`
+          : `Remove leave ${operation.leaveId}`;
+      }
+      case "assign_shift":
+        return `Assign ${codeOf.get(operation.shiftTypeId)}: ${nameOf.get(operation.staffId)}, ${operation.startDate}`;
+      case "remove_shift": {
+        const shift = schedule.shifts.find((s) => s.id === operation.shiftId);
+        return shift
+          ? `Remove ${codeOf.get(shift.shiftTypeId)}: ${nameOf.get(shift.staffId)}, ${shift.startDate}`
+          : `Remove shift ${operation.shiftId}`;
+      }
     }
-    const leave = schedule.leave.find((l) => l.id === operation.leaveId);
-    return leave
-      ? `Remove ${leave.type.replaceAll("_", " ")}: ${nameOf.get(leave.staffId)}, ${range(leave.startDate, leave.endDate)}`
-      : `Remove leave ${operation.leaveId}`;
   }
 
   return (

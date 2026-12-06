@@ -16,3 +16,8 @@ export function datesBetween(start: string, end: string) {
   for (let d = start; d <= end; d = addDays(d, 1)) dates.push(d);
   return dates;
 }
+
+export function isWeekend(date: string) {
+  const day = new Date(`${date}T00:00:00Z`).getUTCDay();
+  return day === 0 || day === 6;
+}

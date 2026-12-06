@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { LeavePanel } from "@/components/LeavePanel";
+import { CellPanel } from "@/components/CellPanel";
 import { planIndex, type Operation } from "@/domain/plan";
-import { buildGrid } from "@/components/schedule-grid";
+import { isWeekend } from "@/lib/dates";
+import { buildGrid, type Cell } from "@/components/schedule-grid";
 import type { Schedule } from "@/types/schedule";
 
 const LEAVE_LABEL = {
@@ -23,10 +24,8 @@ function heading(date: string) {
   });
 }
 
-function isWeekend(date: string) {
-  const day = new Date(`${date}T00:00:00Z`).getUTCDay();
-  return day === 0 || day === 6;
-}
+const isPlanned = (cell: Cell) =>
+  [cell.leave, ...cell.shifts].some((row) => row && planIndex(row) !== null);
 
 export function ScheduleTable({
   schedule,
@@ -76,9 +75,7 @@ export function ScheduleTable({
                     className={[
                       isWeekend(days[i]) ? "weekend" : "",
                       cell.uncovered ? "uncovered" : "",
-                      cell.leave && planIndex(cell.leave) !== null
-                        ? "planned"
-                        : "",
+                      isPlanned(cell) ? "planned" : "",
                       selected?.staffId === staff.id &&
                       selected.date === days[i]
                         ? "selected"
@@ -95,8 +92,8 @@ export function ScheduleTable({
                         setSelected({ staffId: staff.id, date: days[i] })
                       }
                     >
-                      {cell.shiftCodes.map((code) => (
-                        <div key={code}>{code}</div>
+                      {cell.shifts.map((shift) => (
+                        <div key={shift.id}>{shift.code}</div>
                       ))}
                       {cell.leave && (
                         <div className="leave">
@@ -112,15 +109,15 @@ export function ScheduleTable({
         </table>
       </div>
       {selected && selectedRow && selectedCell && (
-        <LeavePanel
+        <CellPanel
           key={`${selected.staffId}-${selected.date}`}
           staff={selectedRow.staff}
           date={selected.date}
-          leave={selectedCell.leave}
-          planIndex={selectedCell.leave && planIndex(selectedCell.leave)}
+          cell={selectedCell}
+          shiftTypes={schedule.shiftTypes}
+          leaveTypes={leaveTypes}
           onAdd={onAdd}
           onDiscard={onDiscard}
-          leaveTypes={leaveTypes}
           onClose={() => setSelected(null)}
         />
       )}

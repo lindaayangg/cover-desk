@@ -59,7 +59,7 @@ body {
   outline-offset: -2px;
 }
 
-.leave-panel {
+.cell-panel {
   position: sticky;
   bottom: 0;
   display: flex;
@@ -79,7 +79,7 @@ body {
   padding-left: 1.25rem;
 }
 
-.leave-panel form {
+.cell-panel form {
   display: contents;
 }
 
