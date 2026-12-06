@@ -62,8 +62,8 @@ Cover Desk takes that mental checklist off the manager: it finds the uncovered s
 
 - **Importing the schedule.** Ideally the schedule would flow in from the department's scheduling
   software. Here it is seeded.
-- **Existing vacation requests.** Ideally staff submits vacation requests somewhere and data would flow in automatically. When new schedules are getting planned, those should be taken into account. We are not handling that here.
-- **Schedule generation.** Schedules are built based on a rotation in real life, we are not generating new schedules here. They are seed data. 
+- **Existing vacation requests.** Ideally staff submits vacation requests somewhere and data would flow in automatically. When new schedules are getting planned, those should be taken into account. We are not handling that here. The vision is to have this app replace the current scheduling app and vacation requests would be handled here as well.
+- **Schedule generation.** Schedules are built based on a rotation in real life, we are not generating new schedules here. They are seed data.
 - **AI to turn requests into plans.** Typing "Priya is out Monday to Wednesday" and having it become
   the changes, with no clicking. It would fit as a
   translator in front of the plan, reviewed before anything is added. I kept it out due to the given timeframe.
@@ -72,5 +72,4 @@ Cover Desk takes that mental checklist off the manager: it finds the uncovered s
 - **Tracking external staff.** When nobody internal can cover, the manager reaches out to staff at other
   hospitals. Cover Desk doesn't model them.
 - **Accounts and roles.** It is built for one person, so there is no login, and the audit log records
-  what was approved but not who approved it. The direct leave and shift routes are unauthenticated and
-  not used by the UI; they should be removed or protected before real use.
+  what was approved but not who approved it.
