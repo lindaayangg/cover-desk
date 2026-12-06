@@ -1,29 +1,51 @@
+import Link from "next/link";
 import { Desk } from "@/components/Desk";
-import { leaveType } from "@/server/db/schema";
+import { formatFullDate } from "@/components/format";
+import { addDays, isCalendarDate } from "@/lib/dates";
 import { getSchedule } from "@/server/services/schedule";
 
 export const dynamic = "force-dynamic";
 
-function formatDay(date: string) {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
+const today = () => new Date().toISOString().slice(0, 10);
 
-export default async function Home() {
-  const today = new Date().toISOString().slice(0, 10);
-  const schedule = await getSchedule(today);
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ date?: string }>;
+}) {
+  const { date } = await searchParams;
+  const schedule = await getSchedule(isCalendarDate(date) ? date : today());
+  const previous = addDays(schedule.start, -1);
+  const next = addDays(schedule.end, 1);
 
   return (
-    <main>
-      <h1>Cover Desk</h1>
-      <p>
-        Pay period {formatDay(schedule.start)} – {formatDay(schedule.end)}
-      </p>
-      <Desk schedule={schedule} leaveTypes={leaveType.enumValues} />
-    </main>
+    <div className="shell">
+      <header className="topbar">
+        <div className="brand">
+          <h1>Cover Desk</h1>
+          <p>Imaging department</p>
+        </div>
+        <nav className="period" aria-label="Pay period">
+          <Link href={`/?date=${previous}`} aria-label="Previous period">
+            ‹
+          </Link>
+          <span>
+            {formatFullDate(schedule.start)} – {formatFullDate(schedule.end)}
+          </span>
+          <Link href={`/?date=${next}`} aria-label="Next period">
+            ›
+          </Link>
+          <Link href="/" className="today">
+            Today
+          </Link>
+        </nav>
+        <ul className="legend" aria-label="Legend">
+          <li data-kind="leave">Leave</li>
+          <li data-kind="gap">Needs cover</li>
+          <li data-kind="planned">Planned change</li>
+        </ul>
+      </header>
+      <Desk key={schedule.start} schedule={schedule} />
+    </div>
   );
 }

@@ -1,47 +1,175 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { GapList } from "@/components/GapList";
-import { PlanList } from "@/components/PlanList";
-import { ScheduleTable } from "@/components/ScheduleTable";
-import { classifyGaps } from "@/domain/gaps";
+import { useCallback, useMemo, useState } from "react";
+import { findGaps, type Gap } from "@/domain/gaps";
 import {
   applyPlan,
   planCover,
   planShiftDelete,
   type Operation,
 } from "@/domain/plan";
+import { assess, rankCandidates } from "@/policy/candidates";
+import {
+  buildCells,
+  cellKey,
+  formerOwnerId,
+  type OpenShift,
+} from "@/components/cells";
+import { CellEditor } from "@/components/CellEditor";
+import type { GapView } from "@/components/GapCard";
+import { PlanPanel, type PlanEntry } from "@/components/PlanPanel";
+import { ScheduleGrid, type CellRef } from "@/components/ScheduleGrid";
 import type { Schedule, Shift } from "@/types/schedule";
 
-export function Desk({
-  schedule,
-  leaveTypes,
-}: {
-  schedule: Schedule;
-  leaveTypes: readonly string[];
-}) {
+type Editing = CellRef & { rect: DOMRect };
+
+type Cover = Extract<Operation, { kind: "assign_shift" }> & {
+  target: { shiftId: number };
+};
+
+// A cover is an assignment to a shift that already exists.
+const isCover = (operation: Operation): operation is Cover =>
+  operation.kind === "assign_shift" && "shiftId" in operation.target;
+
+// Drops covers whose shift is no longer a gap, for example after undoing the
+// unassign or the leave that made it one.
+function dropStaleCovers(schedule: Schedule, plan: Operation[]) {
+  const kept: Operation[] = [];
+  for (const operation of plan) {
+    if (isCover(operation)) {
+      const isGap = findGaps(applyPlan(schedule, kept)).some(
+        (g) => g.shift.id === operation.target.shiftId,
+      );
+      if (!isGap) continue;
+    }
+    kept.push(operation);
+  }
+  return kept;
+}
+
+const toOpenShift = ({ shift, leave }: Gap): OpenShift => ({
+  shift,
+  cause: leave ? { kind: "leave", leave } : { kind: "unassigned" },
+});
+
+export function Desk({ schedule }: { schedule: Schedule }) {
   const router = useRouter();
   const [plan, setPlan] = useState<Operation[]>([]);
+  const [editing, setEditing] = useState<Editing | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [approving, setApproving] = useState(false);
-  const effective = applyPlan(schedule, plan);
-  const uncovered = classifyGaps(schedule, effective);
 
-  const edit = (update: (current: Operation[]) => Operation[]) => {
-    setPlan(update);
+  const closeEditor = useCallback(() => setEditing(null), []);
+
+  const effective = useMemo(() => applyPlan(schedule, plan), [schedule, plan]);
+
+  // Every shift the plan leaves open, plus those it has already given to
+  // someone, so a pick can still be changed or undone.
+  const gapRows = useMemo(() => {
+    const rows = findGaps(effective).map((gap) => ({
+      open: toOpenShift(gap),
+      coverIndex: null as number | null,
+    }));
+    plan.forEach((operation, i) => {
+      if (!isCover(operation)) return;
+      const before = findGaps(applyPlan(schedule, plan.slice(0, i))).find(
+        (g) => g.shift.id === operation.target.shiftId,
+      );
+      if (before) rows.push({ open: toOpenShift(before), coverIndex: i });
+    });
+    return rows.sort(
+      (a, b) =>
+        a.open.shift.startDate.localeCompare(b.open.shift.startDate) ||
+        a.open.shift.id - b.open.shift.id,
+    );
+  }, [schedule, plan, effective]);
+
+  const { cells, open } = useMemo(
+    () =>
+      buildCells(
+        schedule,
+        effective,
+        gapRows.filter((r) => r.coverIndex === null).map((r) => r.open),
+      ),
+    [schedule, effective, gapRows],
+  );
+
+  // Each gap is ranked as if the other picks were already made.
+  const gaps = useMemo<GapView[]>(
+    () =>
+      gapRows.map(({ open: openShift, coverIndex }) => {
+        const context =
+          coverIndex === null
+            ? effective
+            : applyPlan(
+                schedule,
+                plan.filter((_, i) => i !== coverIndex),
+              );
+        const cover = coverIndex === null ? null : plan[coverIndex];
+        return {
+          open: openShift,
+          candidates: rankCandidates(
+            context,
+            { shiftId: openShift.shift.id },
+            formerOwnerId(schedule, openShift),
+          ),
+          chosenId: cover?.kind === "assign_shift" ? cover.staffId : null,
+        };
+      }),
+    [gapRows, schedule, plan, effective],
+  );
+
+  function edit(update: (current: Operation[]) => Operation[]) {
+    setPlan((current) => dropStaleCovers(schedule, update(current)));
     setNotice(null);
     setErrors([]);
-  };
+  }
+
   const add = (operation: Operation) =>
     edit((current) => [...current, operation]);
-  const cover = (shift: Shift, staffId: number) =>
-    edit((current) => planCover(current, shift, staffId));
+
+  const undo = (index: number) =>
+    edit((current) => current.filter((_, i) => i !== index));
+
+  const choose = (shift: Shift, staffId: number | null) =>
+    edit((current) => {
+      const index = current.findIndex(
+        (op) => isCover(op) && op.target.shiftId === shift.id,
+      );
+      if (staffId === null) return current.filter((_, i) => i !== index);
+      if (index >= 0) {
+        return current.map((op, i) => (i === index ? { ...op, staffId } : op));
+      }
+      return planCover(current, shift, staffId);
+    });
+
   const remove = (shift: Shift) =>
     edit((current) => planShiftDelete(current, shift));
-  const discard = (index: number) =>
-    edit((current) => current.filter((_, i) => i !== index));
+
+  const entries: PlanEntry[] = plan.map((operation, i) => {
+    const staff =
+      operation.kind === "assign_shift"
+        ? schedule.staff.find((s) => s.id === operation.staffId)
+        : undefined;
+    return {
+      key: `${i}-${operation.kind}`,
+      operation,
+      assessment:
+        operation.kind === "assign_shift" && staff
+          ? assess(
+              applyPlan(
+                schedule,
+                plan.filter((_, j) => j !== i),
+              ),
+              staff,
+              operation.target,
+            )
+          : null,
+      onUndo: () => undo(i),
+    };
+  });
 
   // The server replays the plan itself; this only sends it and shows the answer.
   async function approve() {
@@ -75,25 +203,64 @@ export function Desk({
     }
   }
 
+  const editingStaff = editing
+    ? effective.staff.find((s) => s.id === editing.staffId)
+    : undefined;
+
   return (
-    <>
-      <PlanList
+    <div className="desk">
+      <div className="grid-scroll" onScroll={closeEditor}>
+        <ScheduleGrid
+          schedule={effective}
+          cells={cells}
+          open={open}
+          selected={editing}
+          onSelect={(cell, rect) => setEditing({ ...cell, rect })}
+        />
+      </div>
+
+      <PlanPanel
         schedule={schedule}
-        plan={plan}
-        uncovered={uncovered}
-        onDiscard={discard}
-        onApprove={approve}
-        approving={approving}
+        entries={entries}
+        gaps={gaps}
         notice={notice}
         errors={errors}
+        approving={approving}
+        onChoose={choose}
+        onDelete={remove}
+        onDiscardAll={() => {
+          setPlan([]);
+          setNotice(null);
+          setErrors([]);
+        }}
+        onApprove={approve}
       />
-      <GapList schedule={effective} onCover={cover} onDelete={remove} />
-      <ScheduleTable
-        schedule={effective}
-        leaveTypes={leaveTypes}
-        onAdd={add}
-        onDiscard={discard}
-      />
-    </>
+
+      {editing && editingStaff && (
+        <CellEditor
+          // A new cell starts at the menu, not wherever the last one ended.
+          key={cellKey(editing.staffId, editing.date)}
+          schedule={effective}
+          changes={plan}
+          items={cells.get(cellKey(editing.staffId, editing.date)) ?? []}
+          vacated={plan.some(
+            (c) =>
+              c.kind === "unassign_shift" &&
+              schedule.shifts.some(
+                (s) =>
+                  s.id === c.shiftId &&
+                  s.staffId === editing.staffId &&
+                  s.startDate === editing.date,
+              ),
+          )}
+          staff={editingStaff}
+          date={editing.date}
+          rect={editing.rect}
+          onAdd={add}
+          onUndo={undo}
+          onClose={closeEditor}
+        />
+      )}
+    </div>
   );
 }

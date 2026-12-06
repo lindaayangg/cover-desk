@@ -74,5 +74,5 @@ Skeleton with a database connection. Placeholder home page, `/api/health`, and a
 - `src/types/` — types shared by server and browser (e.g. `Schedule`)
 - `src/policy/` — scheduling rules as plain data plus the engine; pure, runs in the browser and again on the server at approval
 - `drizzle/` — generated migrations; `data/` — fake seed data
-- `src/components/` — UI, with its view-model helpers beside it (e.g. `schedule-grid.ts`)
+- `src/components/` — UI, with its view-model helpers beside it (e.g. `format.ts`, `cells.ts`)
 - Add `src/hooks/` and `src/server/actions/` when the first one is needed, not before.
