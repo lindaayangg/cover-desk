@@ -11,7 +11,10 @@ export async function DELETE(
   }
   const removed = await deleteShift(id);
   if (!removed) {
-    return Response.json({ errors: [`Shift ${id} does not exist`] }, { status: 404 });
+    return Response.json(
+      { errors: [`Shift ${id} does not exist`] },
+      { status: 404 },
+    );
   }
   return Response.json(removed);
 }

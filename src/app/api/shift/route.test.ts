@@ -4,7 +4,9 @@ import { POST } from "./route";
 import { DELETE } from "./[id]/route";
 
 test("a body that is not JSON is rejected before the database", async () => {
-  const res = await POST(new Request("http://x", { method: "POST", body: "nope" }));
+  const res = await POST(
+    new Request("http://x", { method: "POST", body: "nope" }),
+  );
   assert.equal(res.status, 400);
 });
 

@@ -11,7 +11,10 @@ export async function DELETE(
   }
   const removed = await deleteLeave(id);
   if (!removed) {
-    return Response.json({ errors: [`Leave ${id} does not exist`] }, { status: 404 });
+    return Response.json(
+      { errors: [`Leave ${id} does not exist`] },
+      { status: 404 },
+    );
   }
   return Response.json(removed);
 }
