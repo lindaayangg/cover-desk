@@ -19,7 +19,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={sans.variable}>
-      <body>{children}</body>
+      {/* Browser extensions add attributes to body before React loads. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
