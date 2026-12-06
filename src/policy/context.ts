@@ -1,4 +1,4 @@
-import { shiftInterval, type Interval } from "@/lib/interval";
+import { shiftInterval, type Interval } from "@/domain/interval";
 import type { Schedule, ShiftType, Staff } from "@/types/schedule";
 
 type Slot = { shiftTypeId: number; startDate: string };
