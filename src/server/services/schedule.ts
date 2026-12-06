@@ -1,5 +1,5 @@
 import { isCalendarDate } from "@/lib/dates";
-import { scheduleFor as scheduleForDate } from "@/lib/schedule";
+import { scheduleFor as scheduleForDate } from "@/domain/schedule";
 import { loadScheduleRows } from "@/server/db/schedule";
 import type { Schedule } from "@/types/schedule";
 

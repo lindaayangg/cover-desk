@@ -1,4 +1,4 @@
-import { buildGrid } from "@/lib/schedule-grid";
+import { buildGrid } from "@/components/schedule-grid";
 import type { Schedule } from "@/types/schedule";
 
 const LEAVE_LABEL = {

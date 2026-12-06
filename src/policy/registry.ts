@@ -1,5 +1,6 @@
-import { hoursBetween, overlaps } from "@/lib/interval";
-import { scheduleFor, weekFor } from "@/lib/schedule";
+import { leaveOn } from "@/domain/gaps";
+import { hoursBetween, overlaps } from "@/domain/interval";
+import { scheduleFor, weekFor } from "@/domain/schedule";
 import type { Context } from "./context";
 import type { Facts } from "./types";
 
@@ -8,12 +9,7 @@ const within = (date: string, range: { start: string; end: string }) =>
 
 export const registry = {
   onLeave: (c) =>
-    c.schedule.leave.some(
-      (l) =>
-        l.staffId === c.candidate.id &&
-        l.startDate <= c.target.startDate &&
-        c.target.startDate <= l.endDate,
-    ),
+    !!leaveOn(c.schedule.leave, c.candidate.id, c.target.startDate),
 
   alreadyBooked: (c) =>
     c.existingShifts.some((s) => overlaps(s.interval, c.target.interval)),
