@@ -1136,8 +1136,3 @@ button {
     margin-left: 0;
   }
 }
-
-.editor-actions-inline {
-  display: flex;
-  gap: 6px;
-}

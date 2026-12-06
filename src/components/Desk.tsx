@@ -246,6 +246,7 @@ export function Desk({ schedule }: { schedule: Schedule }) {
           vacated={plan.some(
             (c) =>
               c.kind === "unassign_shift" &&
+              effective.shifts.some((s) => s.id === c.shiftId) &&
               schedule.shifts.some(
                 (s) =>
                   s.id === c.shiftId &&
