@@ -2,9 +2,9 @@ import { findGaps } from "@/domain/gaps";
 import { applyPlan, type Operation } from "@/domain/plan";
 import { isId } from "@/lib/ids";
 import { checkPlan } from "@/policy/check-plan";
-import { persistPlan } from "@/server/db/plan";
+import { persistPlan, ScheduleChangedError } from "@/server/db/plan";
 import { parseLeave } from "./leave";
-import { getSchedule, InvalidScheduleError } from "./schedule";
+import { getScheduleSnapshot, InvalidScheduleError } from "./schedule";
 import { parseShift } from "./shift";
 
 type ParseResult =
@@ -83,8 +83,8 @@ export type ApproveResult =
   | { ok: false; status: 400 | 409; errors: string[] };
 
 // Replays the plan on the server against the saved schedule and saves it in one
-// transaction. Uncovered shifts are reported, not refused. The schedule is read
-// before the write, so an edit made in between would not be caught.
+// transaction that is refused if the period changed since it was read. Uncovered
+// shifts are reported, not refused.
 export async function approvePlan(
   date: unknown,
   input: unknown,
@@ -93,9 +93,9 @@ export async function approvePlan(
   if (!parsed.ok) return { ok: false, status: 400, errors: parsed.errors };
   const plan = parsed.value;
 
-  let schedule;
+  let snapshot;
   try {
-    schedule = await getSchedule(date);
+    snapshot = await getScheduleSnapshot(date);
   } catch (e) {
     if (e instanceof InvalidScheduleError) {
       return { ok: false, status: 400, errors: e.errors };
@@ -103,10 +103,28 @@ export async function approvePlan(
     throw e;
   }
 
+  const { schedule, fingerprint } = snapshot;
   const errors = checkPlan(schedule, plan);
   if (errors.length) return { ok: false, status: 409, errors };
 
-  await persistPlan(plan);
+  try {
+    await persistPlan(plan, {
+      start: schedule.start,
+      end: schedule.end,
+      fingerprint,
+    });
+  } catch (e) {
+    if (e instanceof ScheduleChangedError) {
+      return {
+        ok: false,
+        status: 409,
+        errors: [
+          "The schedule changed while you were working. Reload and review the plan again.",
+        ],
+      };
+    }
+    throw e;
+  }
   return {
     ok: true,
     applied: plan.length,
