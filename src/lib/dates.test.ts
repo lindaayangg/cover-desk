@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addDays, isCalendarDate } from "./dates";
+import { addDays, datesBetween, isCalendarDate } from "./dates";
 
 test("accepts real dates, including a leap day", () => {
   assert.equal(isCalendarDate("2026-03-02"), true);
@@ -23,4 +23,14 @@ test("rejects wrong formats and non-strings", () => {
 test("addDays moves across month ends and backwards", () => {
   assert.equal(addDays("2026-11-30", 1), "2026-12-01");
   assert.equal(addDays("2026-12-01", -1), "2026-11-30");
+});
+
+test("datesBetween lists every day, both ends included", () => {
+  assert.deepEqual(datesBetween("2026-11-29", "2026-12-02"), [
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+  ]);
+  assert.deepEqual(datesBetween("2026-12-01", "2026-12-01"), ["2026-12-01"]);
 });
