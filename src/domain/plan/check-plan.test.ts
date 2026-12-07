@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkPlan } from "./check-plan";
-import type { Operation } from "./plan";
+import { checkPlan, computeValidPlan } from "./check-plan";
+import { applyPlan, type Operation } from "./plan";
 import type { Schedule } from "@/types/schedule";
 
 const person = (
@@ -83,15 +83,15 @@ test("leaving a shift uncovered is not an error", () => {
 
 test("someone blocked from a shift cannot be put on it", () => {
   assert.deepEqual(checkPlan(schedule, [book(2, "2026-12-08")]), [
-    "Step 1: Ann Test cannot take CT-1 on 2026-12-08: On leave",
+    "Action 1: Ann Test cannot take CT-1 on 2026-12-08: On leave",
   ]);
 });
 
-test("each step sees the ones before it", () => {
+test("each action sees the ones before it", () => {
   assert.deepEqual(
     checkPlan(schedule, [book(3, "2026-12-09"), book(3, "2026-12-09")]),
     [
-      "Step 2: Bo Test cannot take CT-1 on 2026-12-09: Overlaps a shift they already work",
+      "Action 2: Bo Test cannot take CT-1 on 2026-12-09: Overlaps a shift they already work",
     ],
   );
 });
@@ -120,16 +120,16 @@ test("references to things that do not exist are rejected", () => {
     },
   ]);
   assert.equal(errors.length, 6);
-  assert.ok(errors.every((e, i) => e.startsWith(`Step ${i + 1}: `)));
+  assert.ok(errors.every((e, i) => e.startsWith(`Action ${i + 1}: `)));
 });
 
-test("an operation on something an earlier step removed is rejected", () => {
+test("an operation on something an earlier action removed is rejected", () => {
   assert.deepEqual(
     checkPlan(schedule, [
       { kind: "delete_shift", shiftId: 1 },
       { kind: "unassign_shift", shiftId: 1 },
     ]),
-    ["Step 2: that shift is not in this pay period, or was already removed"],
+    ["Action 2: that shift is not in this pay period, or was already removed"],
   );
 });
 
@@ -152,7 +152,7 @@ test("dates outside the pay period are rejected", () => {
 test("a shift someone is still working cannot be taken without unassigning it", () => {
   const covered = { ...schedule, leave: [] };
   assert.deepEqual(checkPlan(covered, [fill(1, 3)]), [
-    "Step 1: that shift is already covered; unassign it first",
+    "Action 1: that shift is already covered; unassign it first",
   ]);
   assert.deepEqual(
     checkPlan(covered, [{ kind: "unassign_shift", shiftId: 1 }, fill(1, 3)]),
@@ -162,7 +162,60 @@ test("a shift someone is still working cannot be taken without unassigning it", 
 
 test("a new shift must match the day type of its date", () => {
   assert.deepEqual(checkPlan(schedule, [book(3, "2026-12-12")]), [
-    "Step 1: CT-1 is a weekday shift, not for 2026-12-12",
+    "Action 1: CT-1 is a weekday shift, not for 2026-12-12",
   ]);
   assert.deepEqual(checkPlan(schedule, [book(3, "2026-12-11")]), []);
+});
+
+test("leave that overlaps leave they already have is refused", () => {
+  const add = (startDate: string, endDate: string): Operation => ({
+    kind: "add_leave",
+    staffId: 2,
+    type: "paid_sick",
+    startDate,
+    endDate,
+  });
+  const overlapping =
+    "Action 2: Ann Test already has leave on some of those days";
+  assert.deepEqual(
+    checkPlan(schedule, [
+      add("2026-12-15", "2026-12-16"),
+      add("2026-12-14", "2026-12-15"),
+    ]),
+    [overlapping],
+  );
+  assert.deepEqual(
+    checkPlan(schedule, [
+      add("2026-12-15", "2026-12-16"),
+      add("2026-12-17", "2026-12-17"),
+    ]),
+    [],
+  );
+});
+
+test("a reload keeps only the actions that were not saved yet", () => {
+  const saved: Operation = {
+    kind: "add_leave",
+    staffId: 2,
+    type: "paid_sick",
+    startDate: "2026-12-15",
+    endDate: "2026-12-15",
+  };
+  const unsaved: Operation = { ...saved, staffId: 3 };
+  const { kept, dropped } = computeValidPlan(applyPlan(schedule, [saved]), [
+    saved,
+    unsaved,
+  ]);
+  assert.deepEqual(kept, [unsaved]);
+  assert.deepEqual(
+    dropped.map((d) => d.operation),
+    [saved],
+  );
+});
+
+test("unassigning a shift nobody is on is refused", () => {
+  const unassign: Operation = { kind: "unassign_shift", shiftId: 1 };
+  assert.deepEqual(checkPlan(schedule, [unassign, unassign]), [
+    "Action 2: nobody is on that shift",
+  ]);
 });

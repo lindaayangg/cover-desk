@@ -119,7 +119,7 @@ export async function approvePlan(
         ok: false,
         status: 409,
         errors: [
-          "The schedule changed while you were working. Reload and review the plan again.",
+          "The schedule changed while you were working. Reload the schedule and review the plan again.",
         ],
       };
     }

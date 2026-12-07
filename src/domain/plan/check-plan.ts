@@ -1,4 +1,4 @@
-import { findLeave } from "@/domain/cover/gaps";
+import { findLeave, findOverlappingLeave } from "@/domain/cover/gaps";
 import { applyPlan, type Operation } from "./plan";
 import { checkEligibility } from "@/policy/engine/evaluate";
 import { computeEligibilityFacts } from "@/policy/facts";
@@ -21,6 +21,16 @@ function checkProblems(current: Schedule, operation: Operation) {
       if (!isInPeriod(current, operation.startDate)) {
         return "leave must start within this pay period";
       }
+      if (
+        findOverlappingLeave(
+          current.leave,
+          operation.staffId,
+          operation.startDate,
+          operation.endDate,
+        )
+      ) {
+        return `${findStaff(operation.staffId)!.name} already has leave on some of those days`;
+      }
       return null;
 
     case "remove_leave":
@@ -29,10 +39,15 @@ function checkProblems(current: Schedule, operation: Operation) {
         : "that leave is not in this pay period, or was already removed";
 
     case "unassign_shift":
-    case "delete_shift":
-      return current.shifts.some((s) => s.id === operation.shiftId)
-        ? null
-        : "that shift is not in this pay period, or was already removed";
+    case "delete_shift": {
+      const shift = current.shifts.find((s) => s.id === operation.shiftId);
+      if (!shift) {
+        return "that shift is not in this pay period, or was already removed";
+      }
+      return operation.kind === "unassign_shift" && shift.staffId === null
+        ? "nobody is on that shift"
+        : null;
+    }
 
     case "assign_shift": {
       const staff = findStaff(operation.staffId);
@@ -88,6 +103,19 @@ export function checkPlan(schedule: Schedule, plan: Operation[]): string[] {
       applyPlan(schedule, plan.slice(0, i)),
       operation,
     );
-    return problem ? [`Step ${i + 1}: ${problem}`] : [];
+    return problem ? [`Action ${i + 1}: ${problem}`] : [];
   });
+}
+
+// Splits a plan made on an older schedule into the actions that still work and
+// the ones that do not, for example because they were saved and connection dropped.
+export function computeValidPlan(schedule: Schedule, plan: Operation[]) {
+  const kept: Operation[] = [];
+  const dropped: { operation: Operation; reason: string }[] = [];
+  for (const operation of plan) {
+    const reason = checkProblems(applyPlan(schedule, kept), operation);
+    if (reason) dropped.push({ operation, reason });
+    else kept.push(operation);
+  }
+  return { kept, dropped };
 }

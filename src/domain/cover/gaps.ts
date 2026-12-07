@@ -10,6 +10,18 @@ export const findLeave = (leave: Leave[], staffId: number, date: string) =>
     (l) => l.staffId === staffId && l.startDate <= date && date <= l.endDate,
   );
 
+// Any of the person's leave that shares at least one day with the range.
+export const findOverlappingLeave = (
+  leave: Leave[],
+  staffId: number,
+  startDate: string,
+  endDate: string,
+) =>
+  leave.find(
+    (l) =>
+      l.staffId === staffId && l.startDate <= endDate && startDate <= l.endDate,
+  );
+
 // A gap is a shift nobody is on (leave is null) or whose staff is away on the
 // day it starts.
 export type Gap = { shift: Shift; leave: Leave | null };
