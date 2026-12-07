@@ -2,14 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
-import { findGaps, type Gap } from "@/domain/gaps";
+import { findGaps, sortGaps, type Gap } from "@/domain/cover/gaps";
 import {
   applyPlan,
   planCover,
   planShiftDelete,
   type Operation,
-} from "@/domain/plan";
-import { assess, rankCandidates } from "@/policy/candidates";
+} from "@/domain/plan/plan";
+import { assess, rankCandidates } from "@/domain/cover/candidates";
 import {
   buildCells,
   cellKey,
@@ -79,10 +79,21 @@ export function Desk({ schedule }: { schedule: Schedule }) {
       );
       if (before) rows.push({ open: toOpenShift(before), coverIndex: i });
     });
-    return rows.sort(
-      (a, b) =>
-        a.open.shift.startDate.localeCompare(b.open.shift.startDate) ||
-        a.open.shift.id - b.open.shift.id,
+    // Ordered as if nothing had been picked, so cards stay put while picking.
+    const picked = new Set(plan.filter(isCover).map((op) => op.target.shiftId));
+    const unpicked = {
+      ...effective,
+      shifts: effective.shifts.map((s) =>
+        picked.has(s.id) ? { ...s, staffId: null } : s,
+      ),
+    };
+    return sortGaps(
+      unpicked,
+      rows.map((row) => ({
+        ...row,
+        shift: row.open.shift,
+        ownerId: formerOwnerId(schedule, row.open),
+      })),
     );
   }, [schedule, plan, effective]);
 

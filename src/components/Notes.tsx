@@ -1,4 +1,4 @@
-import type { Assessment } from "@/policy/candidates";
+import type { Assessment } from "@/policy/types";
 
 type Tone = "approval" | "overtime";
 
@@ -44,7 +44,7 @@ export function Notes({ assessment }: { assessment: Assessment }) {
           reasons={labelsFor(eligibility.reasons, "needs_approval")}
         />
       )}
-      {overtime.overtime && (
+      {overtime.applies && (
         <Reasons
           tone="overtime"
           label="Overtime"
@@ -65,7 +65,7 @@ export function StatusBadges({ assessment }: { assessment: Assessment }) {
           Needs approval
         </span>
       )}
-      {overtime.overtime && (
+      {overtime.applies && (
         <span className="badge" data-tone="overtime">
           Overtime
         </span>

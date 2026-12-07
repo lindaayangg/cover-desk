@@ -1,13 +1,7 @@
-import { eligibilityRules } from "./rules/eligibility";
-import { overtimeRules } from "./rules/overtime";
-import type {
-  Condition,
-  Eligibility,
-  EligibilityFacts,
-  Overtime,
-  OvertimeFacts,
-  Rule,
-} from "./types";
+import { eligibilityRules } from "../rules/eligibility";
+import { overtimeRules } from "../rules/overtime";
+import type { EligibilityFacts, OvertimeFacts } from "../facts";
+import type { Condition, Eligibility, Overtime, Rule } from "../types";
 
 function isMet<F>(condition: Condition<F>, facts: F) {
   const actual = facts[condition.fact];
@@ -47,5 +41,5 @@ export function checkEligibility(facts: EligibilityFacts): Eligibility {
 
 export function checkOvertime(facts: OvertimeFacts): Overtime {
   const reasons = findMatchingRules(overtimeRules, facts);
-  return { overtime: reasons.length > 0, reasons };
+  return { applies: reasons.length > 0, reasons };
 }

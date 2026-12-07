@@ -1,7 +1,7 @@
 import "server-only";
 import { eq, sql } from "drizzle-orm";
 import type { PgDatabase } from "drizzle-orm/pg-core";
-import type { Operation } from "@/domain/plan";
+import type { Operation } from "@/domain/plan/plan";
 import { runTransaction } from "@/server/db";
 import { fingerprintSql } from "@/server/db/schedule";
 import type * as schema from "@/server/db/schema";

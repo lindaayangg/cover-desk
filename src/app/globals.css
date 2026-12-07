@@ -772,11 +772,6 @@ button {
   color: var(--danger);
 }
 
-.note-approval,
-.note-overtime {
-  color: var(--warn);
-}
-
 .note-plan {
   color: var(--primary-ink);
 }
@@ -934,6 +929,25 @@ button {
   font-size: 13px;
   line-height: 1.35;
   color: var(--muted);
+}
+
+.candidate-warning {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border: 1px solid #f7edcf;
+  border-radius: 6px;
+  background: #fffbee;
+  color: var(--warn);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+/* The shift code and the date each stay on one line. */
+.candidate-warning b {
+  font-weight: inherit;
+  white-space: nowrap;
 }
 
 .candidate-action {

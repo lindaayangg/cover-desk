@@ -1,3 +1,7 @@
+import { canCover } from "./candidates";
+import { compareFacts } from "@/policy/engine/rank";
+import { computeGapFacts } from "@/policy/facts";
+import { gapOrder } from "@/policy/rules/ranking";
 import type { Leave, Schedule, Shift } from "@/types/schedule";
 
 // Leave is whole days, both ends inclusive.
@@ -9,16 +13,6 @@ export const findLeave = (leave: Leave[], staffId: number, date: string) =>
 // A gap is a shift nobody is on (leave is null) or whose staff is away on the
 // day it starts.
 export type Gap = { shift: Shift; leave: Leave | null };
-
-// Gaps the plan creates, apart from ones that were already there before it.
-export function classifyGaps(before: Schedule, after: Schedule) {
-  const existingIds = new Set(findGaps(before).map((g) => g.shift.id));
-  const gaps = findGaps(after);
-  return {
-    created: gaps.filter((g) => !existingIds.has(g.shift.id)),
-    existing: gaps.filter((g) => existingIds.has(g.shift.id)),
-  };
-}
 
 // Only the period's own shifts count; border shifts are context for rest.
 export function findGaps(schedule: Schedule): Gap[] {
@@ -33,4 +27,30 @@ export function findGaps(schedule: Schedule): Gap[] {
         a.shift.startDate.localeCompare(b.shift.startDate) ||
         a.shift.id - b.shift.id,
     );
+}
+
+// The order to work through gaps in. `ownerId` had the shift, so they are not
+// counted as able to cover it.
+export function sortGaps<G extends { shift: Shift; ownerId: number | null }>(
+  schedule: Schedule,
+  gaps: G[],
+): G[] {
+  return gaps
+    .map((gap) => {
+      const eligibleCount = schedule.staff.filter(
+        (s) =>
+          s.id !== gap.ownerId &&
+          canCover(schedule, s, { shiftId: gap.shift.id }),
+      ).length;
+      return {
+        gap,
+        facts: computeGapFacts(schedule, gap.shift, eligibleCount),
+      };
+    })
+    .sort(
+      (a, b) =>
+        compareFacts(gapOrder, a.facts, b.facts) ||
+        a.gap.shift.id - b.gap.shift.id,
+    )
+    .map(({ gap }) => gap);
 }

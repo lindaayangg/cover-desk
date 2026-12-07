@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { formerOwnerId, type OpenShift } from "@/components/cells";
-import type { Candidate } from "@/policy/candidates";
+import type { Ranking } from "@/domain/cover/candidates";
 import {
   EMPLOYMENT_LABELS,
   LEAVE_LABELS,
@@ -15,11 +15,30 @@ import type { Schedule, Shift } from "@/types/schedule";
 
 export type GapView = {
   open: OpenShift;
-  candidates: Candidate[];
+  candidates: Ranking;
   chosenId: number | null;
 };
 
 const VISIBLE = 5;
+
+function NeededWarning({
+  schedule,
+  shift,
+}: {
+  schedule: Schedule;
+  shift: Shift;
+}) {
+  const type = schedule.shiftTypes.find((t) => t.id === shift.shiftTypeId)!;
+  return (
+    <p className="candidate-warning">
+      <span aria-hidden>⚠</span>
+      <span>
+        Only cover for <b>{type.code}</b>,{" "}
+        <b>{formatLongDate(shift.startDate)}</b>
+      </span>
+    </p>
+  );
+}
 
 export function GapCard({
   schedule,
@@ -39,15 +58,10 @@ export function GapCard({
     (s) => s.id === formerOwnerId(schedule, gap.open),
   );
 
-  const available = gap.candidates.filter(
-    (c) => c.eligibility.status !== "blocked",
-  );
-  const blocked = gap.candidates.filter(
-    (c) => c.eligibility.status === "blocked",
-  );
+  const { eligible, blocked } = gap.candidates;
   const visible = showAll
-    ? available
-    : available.filter((c, i) => i < VISIBLE || c.staff.id === gap.chosenId);
+    ? eligible
+    : eligible.filter((c, i) => i < VISIBLE || c.staff.id === gap.chosenId);
 
   return (
     <article className="gap-card" data-covered={gap.chosenId !== null}>
@@ -74,14 +88,14 @@ export function GapCard({
         )}
       </header>
 
-      {available.length === 0 ? (
+      {eligible.length === 0 ? (
         <p className="note note-blocked">
           No one is eligible to cover this shift.
         </p>
       ) : (
         <ol className="candidates" aria-label={`Ranked cover for ${type.code}`}>
           {visible.map((c) => {
-            const rank = available.indexOf(c) + 1;
+            const rank = eligible.indexOf(c) + 1;
             const selected = c.staff.id === gap.chosenId;
             return (
               <li
@@ -96,10 +110,18 @@ export function GapCard({
                   <p className="candidate-name">
                     {c.staff.name}
                     <small>{EMPLOYMENT_LABELS[c.staff.employmentType]}</small>
-                    {rank === 1 && <span className="chip">Best match</span>}
+                    {rank === 1 && c.eligibility.status === "ok" && (
+                      <span className="chip">Best match</span>
+                    )}
+                  </p>
+                  <p className="candidate-reasons">
+                    {c.weekHours} h this week with this shift
                   </p>
                   {reasonsText(c) && (
                     <p className="candidate-reasons">{reasonsText(c)}</p>
+                  )}
+                  {c.neededFor && (
+                    <NeededWarning schedule={schedule} shift={c.neededFor} />
                   )}
                 </div>
                 <div className="candidate-action">
@@ -125,13 +147,13 @@ export function GapCard({
         </ol>
       )}
 
-      {available.length > VISIBLE && (
+      {eligible.length > VISIBLE && (
         <button
           type="button"
           className="link-btn"
           onClick={() => setShowAll((v) => !v)}
         >
-          {showAll ? "Show fewer" : `Show all ${available.length} eligible`}
+          {showAll ? "Show fewer" : `Show all ${eligible.length} eligible`}
         </button>
       )}
 

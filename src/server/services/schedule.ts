@@ -1,5 +1,5 @@
 import { isCalendarDate } from "@/lib/dates";
-import { computePayPeriod } from "@/domain/schedule";
+import { computePayPeriod } from "@/domain/time/schedule";
 import { loadFingerprint, loadScheduleRows } from "@/server/db/schedule";
 import type { Schedule } from "@/types/schedule";
 

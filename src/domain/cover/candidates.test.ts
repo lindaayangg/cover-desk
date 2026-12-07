@@ -4,6 +4,7 @@ import {
   hasStationRecord,
   overlappingShifts,
   rankCandidates,
+  type Ranking,
 } from "./candidates";
 import type { Schedule, Shift } from "@/types/schedule";
 
@@ -36,6 +37,10 @@ const schedule: Schedule = {
       breaks: [],
     },
   ],
+  stations: [
+    { code: "CT", openDays: "all", priority: 1 },
+    { code: "MAM", openDays: "all", priority: 2 },
+  ],
   staffStations: [1, 2, 3, 4, 6].map((staffId) => ({
     staffId,
     stationCode: "CT",
@@ -61,30 +66,36 @@ const schedule: Schedule = {
 
 const target = { shiftId: 1 };
 const rank = (s: Schedule = schedule) => rankCandidates(s, target, 1);
+const everyone = ({ eligible, blocked }: Ranking) => [...eligible, ...blocked];
 
-test("regular time ranks before approval, then overtime, then blocked", () => {
+test("regular time ranks before overtime, then approval", () => {
   assert.deepEqual(
-    rank().map((c) => [
+    rank().eligible.map((c) => [
       c.staff.name,
       c.eligibility.status,
-      c.overtime.overtime,
+      c.overtime.applies,
     ]),
     [
       ["Zed Regular", "ok", false],
-      ["Amy Student", "needs_approval", false],
       ["Ben Busy", "ok", true],
-      ["Cal Unknown", "blocked", false],
-      ["Fay Leave", "blocked", false],
+      ["Amy Student", "needs_approval", false],
     ],
   );
 });
 
+test("people who cannot cover are listed apart, by name", () => {
+  assert.deepEqual(
+    rank().blocked.map((c) => c.staff.name),
+    ["Cal Unknown", "Fay Leave"],
+  );
+});
+
 test("the person being replaced is never a candidate", () => {
-  assert.ok(rank().every((c) => c.staff.id !== 1));
+  assert.ok(everyone(rank()).every((c) => c.staff.id !== 1));
 });
 
 test("blocked candidates say why", () => {
-  const unknown = rank().find((c) => c.staff.name === "Cal Unknown")!;
+  const unknown = rank().blocked.find((c) => c.staff.name === "Cal Unknown")!;
   assert.deepEqual(
     unknown.eligibility.reasons.map((r) => r.id),
     ["station_unknown"],
@@ -96,7 +107,7 @@ test("someone already on the shift is not double-booked by it", () => {
     ...schedule,
     shifts: schedule.shifts.map((s) => (s.id === 1 ? { ...s, staffId: 2 } : s)),
   };
-  const zed = rankCandidates(withZed, target, null).find(
+  const zed = rankCandidates(withZed, target, null).eligible.find(
     (c) => c.staff.name === "Zed Regular",
   );
   assert.equal(zed?.eligibility.status, "ok");
@@ -110,8 +121,8 @@ test("an open shift has candidates too", () => {
     ),
   };
   const ranked = rankCandidates(open, target, null);
-  assert.equal(ranked[0].staff.name, "Away");
-  assert.equal(ranked.length, schedule.staff.length);
+  assert.equal(ranked.eligible[0].staff.name, "Away");
+  assert.equal(everyone(ranked).length, schedule.staff.length);
 });
 
 test("a new slot with no shift row works the same way", () => {
@@ -120,8 +131,8 @@ test("a new slot with no shift row works the same way", () => {
     { shiftTypeId: 1, startDate: "2026-12-08" },
     null,
   );
-  const ben = ranked.find((c) => c.staff.name === "Ben Busy")!;
-  assert.equal(ben.eligibility.status, "blocked", "already booked that day");
+  const ben = ranked.blocked.find((c) => c.staff.name === "Ben Busy");
+  assert.ok(ben, "already booked that day");
 });
 
 test("a station counts as recorded for qualified and excluded, not for missing", () => {
@@ -159,5 +170,40 @@ test("a free day and a touching shift have no overlaps", () => {
       startDate: "2026-12-12",
     }),
     [],
+  );
+});
+
+const ct = schedule.shiftTypes[0];
+const mam = { ...ct, id: 2, code: "MAM-1", stationCode: "MAM" };
+const record = (staffId: number, stationCode: string) => ({
+  staffId,
+  stationCode,
+  status: "qualified" as const,
+});
+
+// Two open shifts at the same time. Kim can do both, Lee only CT.
+const twoGaps: Schedule = {
+  ...schedule,
+  staff: [
+    { id: 1, name: "Kim", employmentType: "full_time" },
+    { id: 2, name: "Lee", employmentType: "casual" },
+  ],
+  shiftTypes: [ct, mam],
+  staffStations: [record(1, "CT"), record(1, "MAM"), record(2, "CT")],
+  shifts: [
+    { id: 1, staffId: null, shiftTypeId: 2, startDate: "2026-12-10" },
+    { id: 2, staffId: null, shiftTypeId: 1, startDate: "2026-12-10" },
+  ],
+  leave: [],
+};
+
+test("the only cover for another gap is ranked below someone free", () => {
+  const { eligible } = rankCandidates(twoGaps, { shiftId: 2 }, null);
+  assert.deepEqual(
+    eligible.map((c) => [c.staff.name, c.neededFor?.id ?? null]),
+    [
+      ["Lee", null],
+      ["Kim", 1],
+    ],
   );
 });

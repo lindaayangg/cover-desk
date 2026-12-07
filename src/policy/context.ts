@@ -1,6 +1,6 @@
-import { findLeave } from "@/domain/gaps";
-import { computeShiftInterval, type Interval } from "@/domain/interval";
-import type { Target } from "@/domain/plan";
+import { findLeave } from "@/domain/cover/gaps";
+import { computeShiftInterval, type Interval } from "@/domain/time/interval";
+import type { Target } from "@/domain/plan/plan";
 import type { Schedule, ShiftType, Staff } from "@/types/schedule";
 
 // Everything the facts are worked out from, built once per candidate and shift.

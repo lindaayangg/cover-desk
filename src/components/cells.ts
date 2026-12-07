@@ -1,4 +1,4 @@
-import { findLeave } from "@/domain/gaps";
+import { findLeave } from "@/domain/cover/gaps";
 import type { Leave, Schedule, Shift } from "@/types/schedule";
 
 export type CellItem = {

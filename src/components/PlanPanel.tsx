@@ -1,10 +1,10 @@
 "use client";
 
-import type { Assessment } from "@/policy/candidates";
+import type { Assessment } from "@/policy/types";
 import { describeOperation } from "@/components/format";
 import { GapCard, type GapView } from "@/components/GapCard";
 import { Notes } from "@/components/Notes";
-import type { Operation } from "@/domain/plan";
+import type { Operation } from "@/domain/plan/plan";
 import type { Schedule, Shift } from "@/types/schedule";
 
 export type PlanEntry = {

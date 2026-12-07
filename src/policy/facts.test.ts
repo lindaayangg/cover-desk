@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { computeEligibilityFacts, computeOvertimeFacts } from "./facts";
-import { ELIGIBILITY_FACTS, OVERTIME_FACTS } from "./types";
+import { ELIGIBILITY_FACTS, OVERTIME_FACTS } from "./facts";
 import type { Schedule, ShiftType, Staff } from "@/types/schedule";
 
 // Day shift 07:00-15:00 and night shift 19:00-07:00, both at station "ct".
@@ -39,6 +39,7 @@ function schedule(extra: Partial<Schedule> = {}): Schedule {
     start: "2026-11-21",
     end: "2026-12-04",
     staff: [ann, bo, cy],
+    stations: [],
     staffStations: [{ staffId: 1, stationCode: "ct", status: "qualified" }],
     shiftTypes: [day, night],
     borderShifts: [],

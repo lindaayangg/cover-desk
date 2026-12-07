@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkPlan } from "./check-plan";
-import type { Operation } from "@/domain/plan";
+import type { Operation } from "./plan";
 import type { Schedule } from "@/types/schedule";
 
 const person = (
@@ -19,6 +19,7 @@ const schedule: Schedule = {
     person(3, "Bo Test"),
     person(4, "Ed Test", "student"),
   ],
+  stations: [],
   staffStations: [1, 2, 3, 4].map((staffId) => ({
     staffId,
     stationCode: "CT",

@@ -2,43 +2,53 @@
   "stations": [
     {
       "code": "MAM",
-      "open_days": "all"
+      "open_days": "all",
+      "priority": 2
     },
     {
       "code": "IR",
-      "open_days": "weekdays"
+      "open_days": "weekdays",
+      "priority": 2
     },
     {
       "code": "CT",
-      "open_days": "all"
+      "open_days": "all",
+      "priority": 1
     },
     {
       "code": "FC",
-      "open_days": "weekdays"
+      "open_days": "weekdays",
+      "priority": 3
     },
     {
       "code": "XRM",
-      "open_days": "all"
+      "open_days": "all",
+      "priority": 1
     },
     {
       "code": "XRU",
-      "open_days": "all"
+      "open_days": "all",
+      "priority": 3
     },
     {
       "code": "XRP",
-      "open_days": "all"
+      "open_days": "all",
+      "priority": 1
     },
     {
       "code": "XRF",
-      "open_days": "weekdays"
+      "open_days": "weekdays",
+      "priority": 3
     },
     {
       "code": "ER",
-      "open_days": "weekdays"
+      "open_days": "weekdays",
+      "priority": 2
     },
     {
       "code": "NGT",
-      "open_days": "all"
+      "open_days": "all",
+      "priority": 2
     }
   ],
   "shift_types": [

@@ -69,10 +69,10 @@ Skeleton with a database connection. Placeholder home page, `/api/health`, and a
 - `src/app/` — routes, layout, pages; API route handlers stay thin (parse, call, map to status codes)
 - `src/server/db/` — database client, schema, seed, and one query file per feature (`shift.ts`, `leave.ts`, `schedule.ts`). Server-only.
 - `src/server/services/` — one file per feature: input validation and business logic that composes queries (`parseShift`, `parseLeave`, `getSchedule`)
-- `src/domain/` — business logic over the core entities (gap detection, period maths, shift intervals); pure, no I/O, runs in browser and server
+- `src/domain/` — business logic over the core entities: `time/` (shift intervals, pay periods), `plan/` (building and checking a plan), `cover/` (gaps, ranking cover); pure, no I/O, runs in browser and server
 - `src/lib/` — generic pure helpers (dates, ids)
 - `src/types/` — types shared by server and browser (e.g. `Schedule`)
-- `src/policy/` — scheduling rules as plain data plus the engine; pure, runs in the browser and again on the server at approval
+- `src/policy/` — scheduling rules as plain data (`rules/`), the engines that run them (`engine/`) and the facts they ask about; pure, runs in the browser and again on the server at approval
 - `drizzle/` — generated migrations; `data/` — fake seed data
 - `src/components/` — UI, with its view-model helpers beside it (e.g. `format.ts`, `cells.ts`)
 - Add `src/hooks/` and `src/server/actions/` when the first one is needed, not before.

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { classifyGaps, findGaps, findLeave } from "./gaps";
-import type { Leave, Schedule } from "@/types/schedule";
+import { findGaps, findLeave, sortGaps } from "./gaps";
+import type { Leave, Schedule, Shift, ShiftType } from "@/types/schedule";
 
 const leave = (
   id: number,
@@ -14,6 +14,7 @@ const base: Schedule = {
   start: "2026-12-05",
   end: "2026-12-11",
   staff: [],
+  stations: [],
   staffStations: [],
   shiftTypes: [],
   shifts: [],
@@ -96,23 +97,42 @@ test("border shifts are never gaps", () => {
   );
 });
 
-test("classifyGaps separates new gaps from ones already there", () => {
-  const before: Schedule = {
-    ...base,
-    shifts: [shift(1, 1, "2026-12-06"), shift(2, 2, "2026-12-07")],
-    leave: [leave(1, 1, "2026-12-06", "2026-12-06")],
-  };
-  const after: Schedule = {
-    ...before,
-    leave: [...before.leave, leave(2, 2, "2026-12-07", "2026-12-07")],
-  };
-  const { created, existing } = classifyGaps(before, after);
+const type = (id: number, stationCode: string): ShiftType => ({
+  id,
+  code: `${stationCode}-1`,
+  stationCode,
+  dayType: "weekday",
+  startTime: "08:00:00",
+  lengthMinutes: 480,
+  breaks: [],
+});
+
+const openShift = (id: number, shiftTypeId: number): Shift => ({
+  id,
+  shiftTypeId,
+  staffId: null,
+  startDate: "2026-12-10",
+});
+
+const sameDay: Schedule = {
+  start: "2026-12-05",
+  end: "2026-12-18",
+  staff: [],
+  stations: [
+    { code: "CT", openDays: "all", priority: 1 },
+    { code: "MAM", openDays: "all", priority: 2 },
+  ],
+  staffStations: [],
+  shiftTypes: [type(1, "CT"), type(2, "MAM")],
+  shifts: [openShift(1, 2), openShift(2, 1)],
+  borderShifts: [],
+  leave: [],
+};
+
+test("on one date the more important station is filled first", () => {
+  const gaps = sameDay.shifts.map((shift) => ({ shift, ownerId: null }));
   assert.deepEqual(
-    created.map((g) => g.shift.id),
-    [2],
-  );
-  assert.deepEqual(
-    existing.map((g) => g.shift.id),
-    [1],
+    sortGaps(sameDay, gaps).map((g) => g.shift.id),
+    [2, 1],
   );
 });

@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { findLeave } from "@/domain/gaps";
-import { planIndex, type Operation } from "@/domain/plan";
+import { findLeave } from "@/domain/cover/gaps";
+import { planIndex, type Operation } from "@/domain/plan/plan";
 import {
   assess,
   hasStationRecord,
   overlappingShifts,
-  tier,
-} from "@/policy/candidates";
+} from "@/domain/cover/candidates";
+import { computeRankFacts } from "@/policy/facts";
+import { compareFacts } from "@/policy/engine/rank";
+import { candidateOrder } from "@/policy/rules/ranking";
 import type { CellItem } from "@/components/cells";
 import {
   EMPLOYMENT_LABELS,
@@ -353,16 +355,21 @@ function AssignList({
           t.dayType === dayType &&
           hasStationRecord(schedule, staff, t.stationCode),
       )
-      .map((type) => ({
-        type,
-        assessment: assess(schedule, staff, {
-          shiftTypeId: type.id,
-          startDate: date,
-        }),
-      }))
+      .map((type) => {
+        const target = { shiftTypeId: type.id, startDate: date };
+        const assessment = assess(schedule, staff, target);
+        const rank = computeRankFacts(
+          schedule,
+          staff,
+          target,
+          assessment,
+          false,
+        );
+        return { type, assessment, rank };
+      })
       .sort(
         (a, b) =>
-          tier(a.assessment) - tier(b.assessment) ||
+          compareFacts(candidateOrder, a.rank, b.rank) ||
           a.type.code.localeCompare(b.type.code),
       );
   }, [schedule, staff, date]);
