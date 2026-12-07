@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Desk } from "@/components/Desk";
 import { formatFullDate } from "@/components/format";
 import { Logo } from "@/components/Logo";
+import { PendingLabel } from "@/components/PendingLabel";
 import { addDays, isCalendarDate } from "@/lib/dates";
 import { getSchedule, InvalidScheduleError } from "@/server/services/schedule";
 
@@ -35,23 +36,31 @@ export default async function Home({
           </div>
         </div>
         <nav className="period" aria-label="Pay period">
-          <Link href={`/?date=${previous}`} aria-label="Previous period">
-            ‹
+          <Link
+            prefetch={false}
+            href={`/?date=${previous}`}
+            aria-label="Previous period"
+          >
+            <PendingLabel>‹</PendingLabel>
           </Link>
           <span>
             {formatFullDate(schedule.start)} – {formatFullDate(schedule.end)}
           </span>
-          <Link href={`/?date=${next}`} aria-label="Next period">
-            ›
+          <Link
+            prefetch={false}
+            href={`/?date=${next}`}
+            aria-label="Next period"
+          >
+            <PendingLabel>›</PendingLabel>
           </Link>
-          <Link href="/" className="today">
-            Today
+          <Link prefetch={false} href="/" className="today">
+            <PendingLabel>Today</PendingLabel>
           </Link>
         </nav>
         <ul className="legend" aria-label="Legend">
           <li data-kind="leave">Leave</li>
           <li data-kind="gap">Needs cover</li>
-          <li data-kind="planned">Planned change</li>
+          <li data-kind="planned">In the plan</li>
         </ul>
       </header>
       <Desk key={schedule.start} schedule={schedule} />

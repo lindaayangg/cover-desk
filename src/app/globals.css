@@ -147,6 +147,21 @@ button {
   background: var(--primary-soft);
 }
 
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line);
+  border-top-color: var(--primary-ink);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .period .today {
   font-size: 14px;
   font-weight: 600;
@@ -850,6 +865,10 @@ button {
 
 .changes li + li {
   border-top: 1px solid var(--line);
+}
+
+.change-body {
+  flex: 1;
 }
 
 .changes p {

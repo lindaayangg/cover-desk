@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, useTransition } from "react";
+import { useLeaveWarning } from "@/hooks/useLeaveWarning";
 import { findGaps, sortGaps, type Gap } from "@/domain/cover/gaps";
 import {
   applyPlan,
@@ -9,6 +10,7 @@ import {
   planShiftDelete,
   type Operation,
 } from "@/domain/plan/plan";
+import { computeValidPlan } from "@/domain/plan/check-plan";
 import { assess, rankCandidates } from "@/domain/cover/candidates";
 import {
   buildCells,
@@ -16,6 +18,7 @@ import {
   formerOwnerId,
   type OpenShift,
 } from "@/components/cells";
+import { describeOperation } from "@/components/format";
 import { CellEditor } from "@/components/CellEditor";
 import type { GapView } from "@/components/GapCard";
 import { PlanPanel, type PlanEntry } from "@/components/PlanPanel";
@@ -27,6 +30,26 @@ type Editing = CellRef & { rect: DOMRect };
 type Cover = Extract<Operation, { kind: "assign_shift" }> & {
   target: { shiftId: number };
 };
+
+// For when no answer came back: the server may have saved before it was lost.
+const UNCONFIRMED =
+  "Couldn't confirm whether the plan was saved. Reload and check the schedule before approving again.";
+
+// The plan, the saved schedule it was built on, and what a reload took out.
+type Draft = { base: Schedule; plan: Operation[]; removed: string[] };
+
+const NO_ACTIONS: Operation[] = [];
+
+// Re-checks the plan against a newer schedule. Actions are described against the
+// old one, which still has the shifts and leave they refer to.
+function buildDraft(schedule: Schedule, previous: Draft): Draft {
+  const { kept, dropped } = computeValidPlan(schedule, previous.plan);
+  const removed = dropped.map(({ operation, reason }) => {
+    const { title, detail } = describeOperation(previous.base, operation);
+    return `${title}, ${detail}: ${reason}`;
+  });
+  return { base: schedule, plan: kept, removed };
+}
 
 // A cover is an assignment to a shift that already exists.
 const isCover = (operation: Operation): operation is Cover =>
@@ -55,13 +78,31 @@ const toOpenShift = ({ shift, leave }: Gap): OpenShift => ({
 
 export function Desk({ schedule }: { schedule: Schedule }) {
   const router = useRouter();
-  const [plan, setPlan] = useState<Operation[]>([]);
+  const [draft, setDraft] = useState<Draft>({
+    base: schedule,
+    plan: [],
+    removed: [],
+  });
   const [editing, setEditing] = useState<Editing | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [approving, setApproving] = useState(false);
+  const [signedOut, setSignedOut] = useState(false);
+  const [reloading, startReload] = useTransition();
+
+  // A refresh brings a newer schedule while the plan stays in the browser.
+  if (draft.base !== schedule) {
+    setDraft(buildDraft(schedule, draft));
+    setErrors([]);
+  }
+  // Nothing is drawn from a plan that has not been re-checked yet.
+  const plan = draft.base === schedule ? draft.plan : NO_ACTIONS;
+
+  const setPlan = (update: (current: Operation[]) => Operation[]) =>
+    setDraft((d) => ({ ...d, plan: update(d.plan), removed: [] }));
 
   const closeEditor = useCallback(() => setEditing(null), []);
+  useLeaveWarning(plan.length > 0);
 
   const effective = useMemo(() => applyPlan(schedule, plan), [schedule, plan]);
 
@@ -187,6 +228,7 @@ export function Desk({ schedule }: { schedule: Schedule }) {
     setApproving(true);
     setNotice(null);
     setErrors([]);
+    setSignedOut(false);
     try {
       const response = await fetch("/api/plan/approve", {
         method: "POST",
@@ -199,16 +241,21 @@ export function Desk({ schedule }: { schedule: Schedule }) {
         uncovered?: number;
       };
       if (!response.ok) {
-        setErrors(body.errors ?? ["Approval failed. Nothing was saved."]);
+        setSignedOut(response.status === 401);
+        setErrors(body.errors ?? [UNCONFIRMED]);
         return;
       }
-      setPlan([]);
+      if (body.applied === undefined) {
+        setErrors([UNCONFIRMED]);
+        return;
+      }
+      setPlan(() => []);
       setNotice(
-        `Approved ${body.applied} operation${body.applied === 1 ? "" : "s"}. ${body.uncovered} shift${body.uncovered === 1 ? "" : "s"} still uncovered.`,
+        `Approved ${body.applied} action${body.applied === 1 ? "" : "s"}. ${body.uncovered} shift${body.uncovered === 1 ? "" : "s"} still uncovered.`,
       );
       router.refresh();
     } catch {
-      setErrors(["Could not reach the server. Nothing was saved."]);
+      setErrors([UNCONFIRMED]);
     } finally {
       setApproving(false);
     }
@@ -237,10 +284,14 @@ export function Desk({ schedule }: { schedule: Schedule }) {
         notice={notice}
         errors={errors}
         approving={approving}
+        removed={draft.removed}
+        reloading={reloading}
+        signedOut={signedOut}
+        onReload={() => startReload(() => router.refresh())}
         onChoose={choose}
         onDelete={remove}
         onDiscardAll={() => {
-          setPlan([]);
+          setPlan(() => []);
           setNotice(null);
           setErrors([]);
         }}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { findLeave } from "@/domain/cover/gaps";
+import { findLeave, findOverlappingLeave } from "@/domain/cover/gaps";
 import { planIndex, type Operation } from "@/domain/plan/plan";
 import {
   assess,
@@ -156,7 +156,7 @@ function Menu({
                 </p>
               )}
               {state === "planned" && (
-                <p className="note note-plan">Planned change</p>
+                <p className="note note-plan">In the plan</p>
               )}
             </div>
             {state === "unassigned" ? (
@@ -195,7 +195,7 @@ function Menu({
           <div>
             <strong>{LEAVE_LABELS[leave.type]}</strong>
             <p className="muted">{dateRange(leave.startDate, leave.endDate)}</p>
-            {leave.id < 0 && <p className="note note-plan">Planned change</p>}
+            {leave.id < 0 && <p className="note note-plan">In the plan</p>}
           </div>
           <button
             type="button"
@@ -282,6 +282,7 @@ const PlusIcon = () => (
 );
 
 function LeaveForm({
+  schedule,
   staff,
   date,
   onAdd,
@@ -290,6 +291,7 @@ function LeaveForm({
 }: Props & { onBack: () => void }) {
   const [type, setType] = useState<Leave["type"]>("paid_sick");
   const [endDate, setEndDate] = useState(date);
+  const clash = findOverlappingLeave(schedule.leave, staff.id, date, endDate);
 
   return (
     <form
@@ -327,11 +329,17 @@ function LeaveForm({
           {endDate === date ? "day" : "days"}
         </p>
       </div>
+      {clash && (
+        <p className="note note-blocked" role="alert">
+          {staff.name} already has leave{" "}
+          {dateRange(clash.startDate, clash.endDate)}. Pick an earlier last day.
+        </p>
+      )}
       <div className="editor-actions">
         <button type="button" className="btn" onClick={onBack}>
           Back
         </button>
-        <button type="submit" className="btn btn-primary">
+        <button type="submit" className="btn btn-primary" disabled={!!clash}>
           Add to plan
         </button>
       </div>

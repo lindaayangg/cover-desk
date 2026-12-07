@@ -28,10 +28,9 @@ export async function loadScheduleRows(start: string, end: string) {
             lte(shift.startDate, addDays(end, 1)),
           ),
         ),
-      db
-        .select()
-        .from(leave)
-        .where(and(lte(leave.startDate, end), gte(leave.endDate, start))),
+      // Later leave too: new leave can run past the period and must not
+      // overlap it.
+      db.select().from(leave).where(gte(leave.endDate, start)),
     ]);
   const isInPeriod = (s: { startDate: string }) =>
     s.startDate >= start && s.startDate <= end;
@@ -58,7 +57,7 @@ export const fingerprintSql = (start: string, end: string) => sql`
     select 'l' || id || ':' || staff_id || ':' || type || ':' || start_date ||
       ':' || end_date
     from leave
-    where start_date <= ${end}::date and end_date >= ${start}::date
+    where end_date >= ${start}::date
   ) t`;
 
 export async function loadFingerprint(start: string, end: string) {
