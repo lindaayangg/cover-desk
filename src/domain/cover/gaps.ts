@@ -1,3 +1,7 @@
+import { canCover } from "./candidates";
+import { compareFacts } from "@/policy/engine/rank";
+import { computeGapFacts } from "@/policy/facts";
+import { gapOrder } from "@/policy/rules/ranking";
 import type { Leave, Schedule, Shift } from "@/types/schedule";
 
 // Leave is whole days, both ends inclusive.
@@ -23,4 +27,30 @@ export function findGaps(schedule: Schedule): Gap[] {
         a.shift.startDate.localeCompare(b.shift.startDate) ||
         a.shift.id - b.shift.id,
     );
+}
+
+// The order to work through gaps in. `ownerId` had the shift, so they are not
+// counted as able to cover it.
+export function sortGaps<G extends { shift: Shift; ownerId: number | null }>(
+  schedule: Schedule,
+  gaps: G[],
+): G[] {
+  return gaps
+    .map((gap) => {
+      const eligibleCount = schedule.staff.filter(
+        (s) =>
+          s.id !== gap.ownerId &&
+          canCover(schedule, s, { shiftId: gap.shift.id }),
+      ).length;
+      return {
+        gap,
+        facts: computeGapFacts(schedule, gap.shift, eligibleCount),
+      };
+    })
+    .sort(
+      (a, b) =>
+        compareFacts(gapOrder, a.facts, b.facts) ||
+        a.gap.shift.id - b.gap.shift.id,
+    )
+    .map(({ gap }) => gap);
 }

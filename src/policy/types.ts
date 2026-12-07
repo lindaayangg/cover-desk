@@ -16,7 +16,6 @@ export type Rule<F, Outcome extends string> = {
   outcome: Outcome;
 };
 
-// Step 1: may this person cover the shift at all?
 export type EligibilityRule = Rule<
   EligibilityFacts,
   "blocked" | "needs_approval"
@@ -27,11 +26,11 @@ export type Eligibility = {
   reasons: EligibilityRule[];
 };
 
-// Step 2, only for people who passed eligibility: would covering put them into
-// overtime? Regular time ranks before overtime.
 export type OvertimeRule = Rule<OvertimeFacts, "overtime">;
 
 export type Overtime = {
-  overtime: boolean;
+  applies: boolean;
   reasons: OvertimeRule[];
 };
+
+export type Assessment = { eligibility: Eligibility; overtime: Overtime };

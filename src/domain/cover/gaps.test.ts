@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { findGaps, findLeave } from "./gaps";
-import type { Leave, Schedule } from "@/types/schedule";
+import { findGaps, findLeave, sortGaps } from "./gaps";
+import type { Leave, Schedule, Shift, ShiftType } from "@/types/schedule";
 
 const leave = (
   id: number,
@@ -94,5 +94,45 @@ test("border shifts are never gaps", () => {
       leave: [leave(1, 1, "2026-12-04", "2026-12-04")],
     }),
     [],
+  );
+});
+
+const type = (id: number, stationCode: string): ShiftType => ({
+  id,
+  code: `${stationCode}-1`,
+  stationCode,
+  dayType: "weekday",
+  startTime: "08:00:00",
+  lengthMinutes: 480,
+  breaks: [],
+});
+
+const openShift = (id: number, shiftTypeId: number): Shift => ({
+  id,
+  shiftTypeId,
+  staffId: null,
+  startDate: "2026-12-10",
+});
+
+const sameDay: Schedule = {
+  start: "2026-12-05",
+  end: "2026-12-18",
+  staff: [],
+  stations: [
+    { code: "CT", openDays: "all", priority: 1 },
+    { code: "MAM", openDays: "all", priority: 2 },
+  ],
+  staffStations: [],
+  shiftTypes: [type(1, "CT"), type(2, "MAM")],
+  shifts: [openShift(1, 2), openShift(2, 1)],
+  borderShifts: [],
+  leave: [],
+};
+
+test("on one date the more important station is filled first", () => {
+  const gaps = sameDay.shifts.map((shift) => ({ shift, ownerId: null }));
+  assert.deepEqual(
+    sortGaps(sameDay, gaps).map((g) => g.shift.id),
+    [2, 1],
   );
 });

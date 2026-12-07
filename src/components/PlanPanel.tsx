@@ -1,6 +1,6 @@
 "use client";
 
-import type { Assessment } from "@/domain/cover/candidates";
+import type { Assessment } from "@/policy/types";
 import { describeOperation } from "@/components/format";
 import { GapCard, type GapView } from "@/components/GapCard";
 import { Notes } from "@/components/Notes";

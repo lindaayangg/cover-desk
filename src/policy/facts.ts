@@ -3,7 +3,8 @@ import { hoursBetween, overlaps } from "@/domain/time/interval";
 import type { Target } from "@/domain/plan/plan";
 import { computePayPeriod, computeWeek } from "@/domain/time/schedule";
 import { buildContext, type Context } from "./context";
-import type { Schedule, Staff } from "@/types/schedule";
+import type { Assessment } from "./types";
+import type { Schedule, Shift, Staff } from "@/types/schedule";
 
 // Every fact the rules can talk about; the registry below has one function for
 // each.
@@ -34,6 +35,24 @@ export const OVERTIME_FACTS = [
   "employmentType",
 ] as const;
 export type OvertimeFacts = Pick<Facts, (typeof OVERTIME_FACTS)[number]>;
+
+// What the order of candidates is decided on, for people who can cover.
+export type RankFacts = Pick<
+  Facts,
+  "stationStatus" | "weekHours" | "periodShifts" | "employmentType"
+> & {
+  needsApproval: boolean;
+  overtime: boolean;
+  // They are the only cover for another gap, and this shift would stop that.
+  neededElsewhere: boolean;
+};
+
+export type GapFacts = {
+  date: string;
+  stationPriority: number;
+  eligibleCount: number;
+  startTime: string;
+};
 
 const isWithin = (date: string, range: { start: string; end: string }) =>
   date >= range.start && date <= range.end;
@@ -107,3 +126,46 @@ export const computeOvertimeFacts = (
   candidate: Staff,
   target: Target,
 ): OvertimeFacts => computeFacts(OVERTIME_FACTS, schedule, candidate, target);
+
+export function computeRankFacts(
+  schedule: Schedule,
+  staff: Staff,
+  target: Target,
+  { eligibility, overtime }: Assessment,
+  neededElsewhere: boolean,
+): RankFacts {
+  const { stationStatus, employmentType } = computeEligibilityFacts(
+    schedule,
+    staff,
+    target,
+  );
+  const { weekHours, periodShifts } = computeOvertimeFacts(
+    schedule,
+    staff,
+    target,
+  );
+  return {
+    stationStatus,
+    employmentType,
+    weekHours,
+    periodShifts,
+    needsApproval: eligibility.status === "needs_approval",
+    overtime: overtime.applies,
+    neededElsewhere,
+  };
+}
+
+export function computeGapFacts(
+  schedule: Schedule,
+  shift: Shift,
+  eligibleCount: number,
+): GapFacts {
+  const type = schedule.shiftTypes.find((t) => t.id === shift.shiftTypeId)!;
+  const station = schedule.stations.find((s) => s.code === type.stationCode)!;
+  return {
+    date: shift.startDate,
+    stationPriority: station.priority,
+    eligibleCount,
+    startTime: type.startTime,
+  };
+}

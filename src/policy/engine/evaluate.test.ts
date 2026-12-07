@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkEligibility, checkOvertime, findMatchingRules } from "./evaluate";
-import type { Rule } from "@/policy/types";
-import type { EligibilityFacts, OvertimeFacts } from "@/policy/facts";
+import type { EligibilityFacts, OvertimeFacts } from "../facts";
+import type { Rule } from "../types";
 
 type F = { a: number; b: boolean };
 const rule = (id: string, when: Rule<F, "x">["when"]): Rule<F, "x"> => ({
@@ -115,14 +115,14 @@ const base: OvertimeFacts = {
 
 test("up to 40 hours is regular time", () => {
   assert.deepEqual(checkOvertime({ ...base, weekHours: 40 }), {
-    overtime: false,
+    applies: false,
     reasons: [],
   });
 });
 
 test("over 40 hours is overtime and says why", () => {
   const r = checkOvertime({ ...base, weekHours: 40.5 });
-  assert.equal(r.overtime, true);
+  assert.equal(r.applies, true);
   assert.deepEqual(
     r.reasons.map((x) => x.id),
     ["overtime_week"],
@@ -156,9 +156,9 @@ test("a part-timer over both limits gets both reasons", () => {
 
 test("a part-timer is overtime from their 11th shift in the period", () => {
   const part = { ...base, employmentType: "part_time" } as const;
-  assert.equal(checkOvertime({ ...part, periodShifts: 10 }).overtime, false);
+  assert.equal(checkOvertime({ ...part, periodShifts: 10 }).applies, false);
   const r = checkOvertime({ ...part, periodShifts: 11 });
-  assert.equal(r.overtime, true);
+  assert.equal(r.applies, true);
   assert.deepEqual(
     r.reasons.map((x) => x.id),
     ["part_time_period"],
@@ -166,5 +166,5 @@ test("a part-timer is overtime from their 11th shift in the period", () => {
 });
 
 test("shifts per period do not make anyone else overtime", () => {
-  assert.equal(checkOvertime({ ...base, periodShifts: 20 }).overtime, false);
+  assert.equal(checkOvertime({ ...base, periodShifts: 20 }).applies, false);
 });
