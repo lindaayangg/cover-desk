@@ -1,3 +1,8 @@
+/**
+ * Development tooling, not part of the app: it only fills the database with
+ * fake data from a JSON file. Nothing in the app imports it, and `--reset`
+ * erases everything first, including the approval log.
+ */
 import { readFileSync } from "node:fs";
 import { sql } from "drizzle-orm";
 import { getDb } from "./index";
