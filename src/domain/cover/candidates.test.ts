@@ -36,6 +36,7 @@ const schedule: Schedule = {
       breaks: [],
     },
   ],
+  stations: [{ code: "CT", openDays: "all", priority: 1 }],
   staffStations: [1, 2, 3, 4, 6].map((staffId) => ({
     staffId,
     stationCode: "CT",

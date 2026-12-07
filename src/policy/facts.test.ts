@@ -39,6 +39,7 @@ function schedule(extra: Partial<Schedule> = {}): Schedule {
     start: "2026-11-21",
     end: "2026-12-04",
     staff: [ann, bo, cy],
+    stations: [],
     staffStations: [{ staffId: 1, stationCode: "ct", status: "qualified" }],
     shiftTypes: [day, night],
     borderShifts: [],

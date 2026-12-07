@@ -14,6 +14,7 @@ const base: Schedule = {
   start: "2026-12-05",
   end: "2026-12-11",
   staff: [],
+  stations: [],
   staffStations: [],
   shiftTypes: [],
   shifts: [],

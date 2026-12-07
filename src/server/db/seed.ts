@@ -13,7 +13,11 @@ import {
 type Insert<T extends { $inferInsert: object }> = T["$inferInsert"];
 
 type Seed = {
-  stations: { code: string; open_days: Insert<typeof station>["openDays"] }[];
+  stations: {
+    code: string;
+    open_days: Insert<typeof station>["openDays"];
+    priority: number;
+  }[];
   shift_types: {
     code: string;
     station_code: string;
@@ -91,11 +95,13 @@ async function main() {
         ? sql`truncate plan_log, leave, shift, staff_station, shift_type, staff, station restart identity`
         : sql`select 1`,
     ),
-    db
-      .insert(station)
-      .values(
-        seed.stations.map((s) => ({ code: s.code, openDays: s.open_days })),
-      ),
+    db.insert(station).values(
+      seed.stations.map((s) => ({
+        code: s.code,
+        openDays: s.open_days,
+        priority: s.priority,
+      })),
+    ),
     db
       .insert(staff)
       .overridingSystemValue()

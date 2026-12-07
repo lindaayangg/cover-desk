@@ -8,13 +8,15 @@ import {
   shiftType,
   staff,
   staffStation,
+  station,
 } from "@/server/db/schema";
 
 export async function loadScheduleRows(start: string, end: string) {
   const db = getDb();
-  const [staffRows, staffStations, shiftTypes, wideShifts, leaves] =
+  const [staffRows, stations, staffStations, shiftTypes, wideShifts, leaves] =
     await Promise.all([
       db.select().from(staff),
+      db.select().from(station),
       db.select().from(staffStation),
       db.select().from(shiftType),
       db
@@ -35,6 +37,7 @@ export async function loadScheduleRows(start: string, end: string) {
     s.startDate >= start && s.startDate <= end;
   return {
     staff: staffRows,
+    stations,
     staffStations,
     shiftTypes,
     shifts: wideShifts.filter(isInPeriod),

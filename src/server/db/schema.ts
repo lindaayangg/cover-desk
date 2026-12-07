@@ -44,6 +44,8 @@ export const staff = pgTable("staff", {
 export const station = pgTable("station", {
   code: text().primaryKey(),
   openDays: openDays().notNull(),
+  // 1 is filled first. A new station is least important until someone says.
+  priority: integer().notNull().default(3),
 });
 
 // A missing row means "not recorded", which is neither qualified nor excluded.
