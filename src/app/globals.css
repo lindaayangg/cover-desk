@@ -772,11 +772,6 @@ button {
   color: var(--danger);
 }
 
-.note-approval,
-.note-overtime {
-  color: var(--warn);
-}
-
 .note-plan {
   color: var(--primary-ink);
 }

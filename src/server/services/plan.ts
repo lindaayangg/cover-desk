@@ -78,7 +78,7 @@ export function parsePlan(input: unknown): ParseResult {
   return errors.length ? { ok: false, errors } : { ok: true, value };
 }
 
-export type ApproveResult =
+type ApproveResult =
   | { ok: true; applied: number; uncovered: number }
   | { ok: false; status: 400 | 409; errors: string[] };
 

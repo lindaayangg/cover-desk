@@ -9,7 +9,7 @@ import type {
 export type Staff = typeof staff.$inferSelect;
 export type ShiftType = typeof shiftType.$inferSelect;
 export type Shift = typeof shift.$inferSelect;
-export type StaffStation = typeof staffStation.$inferSelect;
+type StaffStation = typeof staffStation.$inferSelect;
 export type Leave = typeof leave.$inferSelect;
 
 export type Schedule = {
