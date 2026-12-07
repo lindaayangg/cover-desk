@@ -1,10 +1,14 @@
 /**
  * Development tooling, not part of the app: it only fills the database with
- * fake data from a JSON file. Nothing in the app imports it, and `--reset`
+ * fake data from JSON files. Nothing in the app imports it, and `--reset`
  * erases everything first, including the approval log.
+ *
+ * By default it loads data/seed.json (the real two-week schedule, with fake
+ * names) followed by data/demo-period.json repeated for the periods after it.
  */
 import { readFileSync } from "node:fs";
 import { sql } from "drizzle-orm";
+import { addDays } from "../../lib/dates";
 import { getDb } from "./index";
 import {
   leave,
@@ -55,6 +59,31 @@ type Seed = {
   }[];
 };
 
+// One two-week period of demo data, laid down `repeats` times back to back.
+type Template = Pick<Seed, "shifts" | "leave"> & {
+  start: string;
+  repeats: number;
+};
+
+function addRepeats(seed: Seed, template: Template) {
+  for (let i = 0; i < template.repeats; i++) {
+    const shiftDate = (date: string) => addDays(date, 14 * i);
+    seed.shifts.push(
+      ...template.shifts.map((s) => ({
+        ...s,
+        start_date: shiftDate(s.start_date),
+      })),
+    );
+    seed.leave.push(
+      ...template.leave.map((l) => ({
+        ...l,
+        start_date: shiftDate(l.start_date),
+        end_date: shiftDate(l.end_date),
+      })),
+    );
+  }
+}
+
 function idsByKey(keys: string[]) {
   const ids = new Map(keys.map((key, i) => [key, i + 1]));
   return (key: string) => {
@@ -64,12 +93,11 @@ function idsByKey(keys: string[]) {
   };
 }
 
-// Usage: npm run db:seed -- [--reset] [file]. --reset erases every table first.
+// Usage: npm run db:seed -- [--reset]. --reset erases every table first.
 async function main() {
-  const args = process.argv.slice(2);
-  const reset = args.includes("--reset");
-  const file = args.find((a) => !a.startsWith("--")) ?? "data/seed.json";
-  const seed: Seed = JSON.parse(readFileSync(file, "utf8"));
+  const reset = process.argv.includes("--reset");
+  const seed: Seed = JSON.parse(readFileSync("data/seed.json", "utf8"));
+  addRepeats(seed, JSON.parse(readFileSync("data/demo-period.json", "utf8")));
 
   const missing = seed.staff.filter((s) => s.employment_type === null);
   if (missing.length) {

@@ -1,0 +1,1941 @@
+{
+  "start": "2026-12-05",
+  "repeats": 7,
+  "shifts": [
+    {
+      "staff_ref": "S01",
+      "shift_type_code": "MAM-W1",
+      "start_date": "2026-12-05"
+    },
+    {
+      "staff_ref": "S01",
+      "shift_type_code": "MAM-1",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S01",
+      "shift_type_code": "MAM-1",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S01",
+      "shift_type_code": "MAM-1",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S01",
+      "shift_type_code": "MAM-W1",
+      "start_date": "2026-12-12"
+    },
+    {
+      "staff_ref": "S01",
+      "shift_type_code": "MAM-1",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S01",
+      "shift_type_code": "MAM-3",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S01",
+      "shift_type_code": "MAM-3",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S02",
+      "shift_type_code": "XRM-1",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S02",
+      "shift_type_code": "XRM-1",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S02",
+      "shift_type_code": "MAM-1",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S02",
+      "shift_type_code": "FC-2",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S02",
+      "shift_type_code": "MAM-2",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S02",
+      "shift_type_code": "XRM-W2",
+      "start_date": "2026-12-13"
+    },
+    {
+      "staff_ref": "S02",
+      "shift_type_code": "MAM-3",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S02",
+      "shift_type_code": "FC-1",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S02",
+      "shift_type_code": "FC-1",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S02",
+      "shift_type_code": "FC-1",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S03",
+      "shift_type_code": "MAM-3",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S03",
+      "shift_type_code": "MAM-3",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S03",
+      "shift_type_code": "MAM-3",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S03",
+      "shift_type_code": "MAM-3",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S03",
+      "shift_type_code": "MAM-3",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S03",
+      "shift_type_code": "MAM-2",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S03",
+      "shift_type_code": "MAM-2",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S03",
+      "shift_type_code": "MAM-1",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S03",
+      "shift_type_code": "MAM-1",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S03",
+      "shift_type_code": "MAM-2",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S04",
+      "shift_type_code": "MAM-2",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S04",
+      "shift_type_code": "MAM-2",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S04",
+      "shift_type_code": "MAM-2",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S04",
+      "shift_type_code": "MAM-2",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S04",
+      "shift_type_code": "MAM-1",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S04",
+      "shift_type_code": "MAM-3",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S04",
+      "shift_type_code": "MAM-2",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S04",
+      "shift_type_code": "MAM-2",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S04",
+      "shift_type_code": "MAM-3",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S05",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S05",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S05",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S05",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S06",
+      "shift_type_code": "CT-W3",
+      "start_date": "2026-12-05"
+    },
+    {
+      "staff_ref": "S06",
+      "shift_type_code": "CT-W3",
+      "start_date": "2026-12-06"
+    },
+    {
+      "staff_ref": "S06",
+      "shift_type_code": "ER-1",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S06",
+      "shift_type_code": "CT-4",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S06",
+      "shift_type_code": "IR-2",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S06",
+      "shift_type_code": "IR-2",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S06",
+      "shift_type_code": "IR-2",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S06",
+      "shift_type_code": "IR-2",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S06",
+      "shift_type_code": "IR-2",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S07",
+      "shift_type_code": "CT-W2",
+      "start_date": "2026-12-13"
+    },
+    {
+      "staff_ref": "S07",
+      "shift_type_code": "CT-2",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S08",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S08",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S08",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S08",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S08",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S08",
+      "shift_type_code": "CT-3",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S08",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S08",
+      "shift_type_code": "CT-2",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S08",
+      "shift_type_code": "ER-1",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S09",
+      "shift_type_code": "CT-W1",
+      "start_date": "2026-12-05"
+    },
+    {
+      "staff_ref": "S09",
+      "shift_type_code": "CT-W1",
+      "start_date": "2026-12-06"
+    },
+    {
+      "staff_ref": "S09",
+      "shift_type_code": "FC-2",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S09",
+      "shift_type_code": "CT-4",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S09",
+      "shift_type_code": "IR-2",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S09",
+      "shift_type_code": "IR-2",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S09",
+      "shift_type_code": "NGT-W1",
+      "start_date": "2026-12-13"
+    },
+    {
+      "staff_ref": "S09",
+      "shift_type_code": "CT-5",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S09",
+      "shift_type_code": "CT-5",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S09",
+      "shift_type_code": "CT-5",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S09",
+      "shift_type_code": "CT-5",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S09",
+      "shift_type_code": "CT-3",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S10",
+      "shift_type_code": "IR-2",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S10",
+      "shift_type_code": "IR-2",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S10",
+      "shift_type_code": "CT-1",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S10",
+      "shift_type_code": "CT-1",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S10",
+      "shift_type_code": "IR-2",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S10",
+      "shift_type_code": "XRF-1",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S10",
+      "shift_type_code": "XRF-1",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S10",
+      "shift_type_code": "XRF-1",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S10",
+      "shift_type_code": "CT-3",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S11",
+      "shift_type_code": "CT-2",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S11",
+      "shift_type_code": "CT-2",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S11",
+      "shift_type_code": "CT-2",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S11",
+      "shift_type_code": "CT-W2",
+      "start_date": "2026-12-12"
+    },
+    {
+      "staff_ref": "S11",
+      "shift_type_code": "CT-2",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S11",
+      "shift_type_code": "CT-2",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S11",
+      "shift_type_code": "CT-2",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S12",
+      "shift_type_code": "XRF-1",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S12",
+      "shift_type_code": "XRF-1",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S12",
+      "shift_type_code": "XRF-1",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S12",
+      "shift_type_code": "XRM-1",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S12",
+      "shift_type_code": "CT-3",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S13",
+      "shift_type_code": "CT-1",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S13",
+      "shift_type_code": "CT-1",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S13",
+      "shift_type_code": "CT-2",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S13",
+      "shift_type_code": "CT-2",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S13",
+      "shift_type_code": "CT-1",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S13",
+      "shift_type_code": "NGT-1",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S13",
+      "shift_type_code": "NGT-1",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S13",
+      "shift_type_code": "NGT-1",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S13",
+      "shift_type_code": "NGT-1",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S13",
+      "shift_type_code": "NGT-1",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S14",
+      "shift_type_code": "CT-4",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S14",
+      "shift_type_code": "FC-2",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S14",
+      "shift_type_code": "CT-4",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S14",
+      "shift_type_code": "ER-1",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S14",
+      "shift_type_code": "NGT-W1",
+      "start_date": "2026-12-12"
+    },
+    {
+      "staff_ref": "S14",
+      "shift_type_code": "XRP-2",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S14",
+      "shift_type_code": "XRM-1",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S14",
+      "shift_type_code": "XRM-1",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S14",
+      "shift_type_code": "CT-4",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S16",
+      "shift_type_code": "FC-1",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S16",
+      "shift_type_code": "FC-1",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S16",
+      "shift_type_code": "FC-1",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S16",
+      "shift_type_code": "FC-1",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S16",
+      "shift_type_code": "CT-3",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S16",
+      "shift_type_code": "CT-3",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S16",
+      "shift_type_code": "NGT-1",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S17",
+      "shift_type_code": "CT-5",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S17",
+      "shift_type_code": "CT-5",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S17",
+      "shift_type_code": "CT-5",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S17",
+      "shift_type_code": "CT-5",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S17",
+      "shift_type_code": "CT-1",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S17",
+      "shift_type_code": "CT-1",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S17",
+      "shift_type_code": "CT-1",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S17",
+      "shift_type_code": "CT-1",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S17",
+      "shift_type_code": "CT-1",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S18",
+      "shift_type_code": "CT-7",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S18",
+      "shift_type_code": "CT-7",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S18",
+      "shift_type_code": "CT-5",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S18",
+      "shift_type_code": "XRF-1",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S18",
+      "shift_type_code": "XRF-1",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S18",
+      "shift_type_code": "CT-4",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S18",
+      "shift_type_code": "CT-3",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S18",
+      "shift_type_code": "CT-4",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S19",
+      "shift_type_code": "CT-7",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S19",
+      "shift_type_code": "CT-7",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S19",
+      "shift_type_code": "CT-7",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S19",
+      "shift_type_code": "FC-1",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S21",
+      "shift_type_code": "CT-3",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S21",
+      "shift_type_code": "CT-3",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S21",
+      "shift_type_code": "MAM-1",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S21",
+      "shift_type_code": "ER-1",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S21",
+      "shift_type_code": "ER-1",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S21",
+      "shift_type_code": "ER-1",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S21",
+      "shift_type_code": "CT-4",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S21",
+      "shift_type_code": "MAM-1",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S22",
+      "shift_type_code": "XRU-1",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S22",
+      "shift_type_code": "XRM-3",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S22",
+      "shift_type_code": "ER-2",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S22",
+      "shift_type_code": "XRP-3",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S22",
+      "shift_type_code": "CT-W4",
+      "start_date": "2026-12-12"
+    },
+    {
+      "staff_ref": "S22",
+      "shift_type_code": "CT-W4",
+      "start_date": "2026-12-13"
+    },
+    {
+      "staff_ref": "S22",
+      "shift_type_code": "CT-7",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S22",
+      "shift_type_code": "CT-7",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S22",
+      "shift_type_code": "CT-7",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S22",
+      "shift_type_code": "CT-7",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S23",
+      "shift_type_code": "XRU-W1",
+      "start_date": "2026-12-06"
+    },
+    {
+      "staff_ref": "S23",
+      "shift_type_code": "FC-1",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S23",
+      "shift_type_code": "XRP-2",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S23",
+      "shift_type_code": "XRP-2",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S23",
+      "shift_type_code": "XRM-1",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S23",
+      "shift_type_code": "XRP-2",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S23",
+      "shift_type_code": "XRP-2",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S24",
+      "shift_type_code": "XRM-W2",
+      "start_date": "2026-12-05"
+    },
+    {
+      "staff_ref": "S24",
+      "shift_type_code": "XRP-2",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S24",
+      "shift_type_code": "XRP-2",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S24",
+      "shift_type_code": "XRP-2",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S24",
+      "shift_type_code": "XRP-2",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S24",
+      "shift_type_code": "XRU-1",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S24",
+      "shift_type_code": "XRU-1",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S24",
+      "shift_type_code": "XRU-1",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S24",
+      "shift_type_code": "XRU-1",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S24",
+      "shift_type_code": "XRU-1",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S25",
+      "shift_type_code": "XRM-3",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S25",
+      "shift_type_code": "XRM-3",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S25",
+      "shift_type_code": "XRM-3",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S25",
+      "shift_type_code": "NGT-2",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S25",
+      "shift_type_code": "NGT-W2",
+      "start_date": "2026-12-12"
+    },
+    {
+      "staff_ref": "S25",
+      "shift_type_code": "XRP-1",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S25",
+      "shift_type_code": "XRP-1",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S25",
+      "shift_type_code": "XRP-1",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S25",
+      "shift_type_code": "XRP-1",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S26",
+      "shift_type_code": "XRP-1",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S26",
+      "shift_type_code": "XRP-1",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S26",
+      "shift_type_code": "XRP-1",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S26",
+      "shift_type_code": "FC-2",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S26",
+      "shift_type_code": "FC-2",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S26",
+      "shift_type_code": "XRM-1",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S27",
+      "shift_type_code": "XRM-2",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S27",
+      "shift_type_code": "XRM-2",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S27",
+      "shift_type_code": "XRM-2",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S27",
+      "shift_type_code": "XRM-2",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S27",
+      "shift_type_code": "XRM-2",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S27",
+      "shift_type_code": "XRM-3",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S27",
+      "shift_type_code": "XRM-3",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S27",
+      "shift_type_code": "XRM-3",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S27",
+      "shift_type_code": "XRM-2",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S28",
+      "shift_type_code": "XRM-W3",
+      "start_date": "2026-12-05"
+    },
+    {
+      "staff_ref": "S28",
+      "shift_type_code": "XRM-W3",
+      "start_date": "2026-12-06"
+    },
+    {
+      "staff_ref": "S28",
+      "shift_type_code": "XRP-1",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S28",
+      "shift_type_code": "XRP-1",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S28",
+      "shift_type_code": "XRP-3",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S28",
+      "shift_type_code": "ER-2",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S28",
+      "shift_type_code": "ER-2",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S28",
+      "shift_type_code": "ER-2",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S28",
+      "shift_type_code": "ER-2",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S28",
+      "shift_type_code": "ER-2",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S29",
+      "shift_type_code": "CT-6",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S29",
+      "shift_type_code": "CT-6",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S29",
+      "shift_type_code": "CT-6",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S29",
+      "shift_type_code": "CT-6",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S29",
+      "shift_type_code": "CT-6",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S29",
+      "shift_type_code": "XRP-4",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S29",
+      "shift_type_code": "XRP-4",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S29",
+      "shift_type_code": "XRP-4",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S29",
+      "shift_type_code": "XRP-4",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S29",
+      "shift_type_code": "XRP-4",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S30",
+      "shift_type_code": "ER-1",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S30",
+      "shift_type_code": "XRU-1",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S30",
+      "shift_type_code": "XRU-1",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S30",
+      "shift_type_code": "XRP-4",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S30",
+      "shift_type_code": "XRP-4",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S30",
+      "shift_type_code": "CT-6",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S30",
+      "shift_type_code": "CT-6",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S30",
+      "shift_type_code": "CT-6",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S30",
+      "shift_type_code": "CT-6",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S30",
+      "shift_type_code": "CT-6",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S31",
+      "shift_type_code": "XRP-4",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S31",
+      "shift_type_code": "XRP-4",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S31",
+      "shift_type_code": "XRP-4",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S32",
+      "shift_type_code": "NGT-2",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S32",
+      "shift_type_code": "NGT-2",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S32",
+      "shift_type_code": "NGT-2",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S32",
+      "shift_type_code": "NGT-2",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S32",
+      "shift_type_code": "NGT-W2",
+      "start_date": "2026-12-13"
+    },
+    {
+      "staff_ref": "S32",
+      "shift_type_code": "NGT-2",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S32",
+      "shift_type_code": "NGT-2",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S32",
+      "shift_type_code": "NGT-2",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S32",
+      "shift_type_code": "NGT-2",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S33",
+      "shift_type_code": "NGT-W1",
+      "start_date": "2026-12-05"
+    },
+    {
+      "staff_ref": "S33",
+      "shift_type_code": "NGT-W1",
+      "start_date": "2026-12-06"
+    },
+    {
+      "staff_ref": "S33",
+      "shift_type_code": "NGT-1",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S33",
+      "shift_type_code": "NGT-1",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S33",
+      "shift_type_code": "NGT-1",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S33",
+      "shift_type_code": "NGT-1",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S33",
+      "shift_type_code": "NGT-1",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S34",
+      "shift_type_code": "NGT-W2",
+      "start_date": "2026-12-05"
+    },
+    {
+      "staff_ref": "S34",
+      "shift_type_code": "NGT-W2",
+      "start_date": "2026-12-06"
+    },
+    {
+      "staff_ref": "S34",
+      "shift_type_code": "FC-2",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S34",
+      "shift_type_code": "FC-2",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S34",
+      "shift_type_code": "XRM-2",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S34",
+      "shift_type_code": "FC-2",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S34",
+      "shift_type_code": "XRF-1",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S35",
+      "shift_type_code": "ER-2",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S35",
+      "shift_type_code": "XRM-1",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S35",
+      "shift_type_code": "XRU-W1",
+      "start_date": "2026-12-12"
+    },
+    {
+      "staff_ref": "S35",
+      "shift_type_code": "XRP-1",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S35",
+      "shift_type_code": "XRM-2",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S35",
+      "shift_type_code": "XRM-3",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S36",
+      "shift_type_code": "CT-3",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S36",
+      "shift_type_code": "CT-3",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S36",
+      "shift_type_code": "CT-4",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S36",
+      "shift_type_code": "CT-W3",
+      "start_date": "2026-12-12"
+    },
+    {
+      "staff_ref": "S36",
+      "shift_type_code": "CT-W3",
+      "start_date": "2026-12-13"
+    },
+    {
+      "staff_ref": "S36",
+      "shift_type_code": "CT-4",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S36",
+      "shift_type_code": "CT-7",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S37",
+      "shift_type_code": "XRP-W1",
+      "start_date": "2026-12-05"
+    },
+    {
+      "staff_ref": "S37",
+      "shift_type_code": "XRP-W1",
+      "start_date": "2026-12-06"
+    },
+    {
+      "staff_ref": "S37",
+      "shift_type_code": "XRP-3",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S37",
+      "shift_type_code": "XRP-3",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S39",
+      "shift_type_code": "ER-1",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S39",
+      "shift_type_code": "XRM-W1",
+      "start_date": "2026-12-12"
+    },
+    {
+      "staff_ref": "S39",
+      "shift_type_code": "XRM-W1",
+      "start_date": "2026-12-13"
+    },
+    {
+      "staff_ref": "S40",
+      "shift_type_code": "XRP-W1",
+      "start_date": "2026-12-12"
+    },
+    {
+      "staff_ref": "S41",
+      "shift_type_code": "XRM-W2",
+      "start_date": "2026-12-12"
+    },
+    {
+      "staff_ref": "S41",
+      "shift_type_code": "XRP-3",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S42",
+      "shift_type_code": "CT-W4",
+      "start_date": "2026-12-06"
+    },
+    {
+      "staff_ref": "S43",
+      "shift_type_code": "XRP-3",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S44",
+      "shift_type_code": "NGT-2",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S45",
+      "shift_type_code": "CT-W2",
+      "start_date": "2026-12-05"
+    },
+    {
+      "staff_ref": "S45",
+      "shift_type_code": "CT-W2",
+      "start_date": "2026-12-06"
+    },
+    {
+      "staff_ref": "S46",
+      "shift_type_code": "XRM-W2",
+      "start_date": "2026-12-13"
+    },
+    {
+      "staff_ref": "S47",
+      "shift_type_code": "XRM-2",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S48",
+      "shift_type_code": "XRM-W2",
+      "start_date": "2026-12-05"
+    },
+    {
+      "staff_ref": "S48",
+      "shift_type_code": "XRM-W2",
+      "start_date": "2026-12-06"
+    },
+    {
+      "staff_ref": "S48",
+      "shift_type_code": "ER-2",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S48",
+      "shift_type_code": "XRM-1",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S48",
+      "shift_type_code": "XRM-W4",
+      "start_date": "2026-12-12"
+    },
+    {
+      "staff_ref": "S48",
+      "shift_type_code": "XRM-W4",
+      "start_date": "2026-12-13"
+    },
+    {
+      "staff_ref": "S48",
+      "shift_type_code": "XRM-1",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S48",
+      "shift_type_code": "XRP-2",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S48",
+      "shift_type_code": "FC-2",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S51",
+      "shift_type_code": "CT-W4",
+      "start_date": "2026-12-05"
+    },
+    {
+      "staff_ref": "S51",
+      "shift_type_code": "XRP-W1",
+      "start_date": "2026-12-13"
+    },
+    {
+      "staff_ref": "S53",
+      "shift_type_code": "ER-1",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S53",
+      "shift_type_code": "ER-2",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S53",
+      "shift_type_code": "ER-2",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S53",
+      "shift_type_code": "XRM-W3",
+      "start_date": "2026-12-12"
+    },
+    {
+      "staff_ref": "S53",
+      "shift_type_code": "XRM-W3",
+      "start_date": "2026-12-13"
+    },
+    {
+      "staff_ref": "S53",
+      "shift_type_code": "XRM-3",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S55",
+      "shift_type_code": "CT-W1",
+      "start_date": "2026-12-12"
+    },
+    {
+      "staff_ref": "S55",
+      "shift_type_code": "CT-W1",
+      "start_date": "2026-12-13"
+    },
+    {
+      "staff_ref": "S55",
+      "shift_type_code": "CT-5",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S57",
+      "shift_type_code": "XRM-W4",
+      "start_date": "2026-12-05"
+    },
+    {
+      "staff_ref": "S57",
+      "shift_type_code": "XRM-W1",
+      "start_date": "2026-12-06"
+    },
+    {
+      "staff_ref": "S57",
+      "shift_type_code": "XRP-3",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S57",
+      "shift_type_code": "XRP-3",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S57",
+      "shift_type_code": "XRU-1",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S57",
+      "shift_type_code": "XRU-1",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S57",
+      "shift_type_code": "XRP-3",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S58",
+      "shift_type_code": "XRU-W1",
+      "start_date": "2026-12-13"
+    },
+    {
+      "staff_ref": "S59",
+      "shift_type_code": "XRM-W4",
+      "start_date": "2026-12-05"
+    },
+    {
+      "staff_ref": "S59",
+      "shift_type_code": "XRM-W4",
+      "start_date": "2026-12-06"
+    },
+    {
+      "staff_ref": "S59",
+      "shift_type_code": "XRP-3",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S59",
+      "shift_type_code": "XRM-3",
+      "start_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S59",
+      "shift_type_code": "XRM-2",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S59",
+      "shift_type_code": "ER-1",
+      "start_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S63",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S63",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S63",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S63",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S63",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S63",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S63",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S63",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S63",
+      "shift_type_code": "IR-1",
+      "start_date": "2026-12-18"
+    }
+  ],
+  "leave": [
+    {
+      "staff_ref": "S01",
+      "type": "off",
+      "start_date": "2026-12-09",
+      "end_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S01",
+      "type": "off",
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S01",
+      "type": "vacation",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S01",
+      "type": "off",
+      "start_date": "2026-12-18",
+      "end_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S04",
+      "type": "vacation",
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S05",
+      "type": "vacation",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S05",
+      "type": "off",
+      "start_date": "2026-12-15",
+      "end_date": "2026-12-15"
+    },
+    {
+      "staff_ref": "S06",
+      "type": "off",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S06",
+      "type": "vacation",
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S07",
+      "type": "vacation",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S07",
+      "type": "off",
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S07",
+      "type": "off",
+      "start_date": "2026-12-15",
+      "end_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S08",
+      "type": "vacation",
+      "start_date": "2026-12-18",
+      "end_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S10",
+      "type": "vacation",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S11",
+      "type": "off",
+      "start_date": "2026-12-09",
+      "end_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S11",
+      "type": "off",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S11",
+      "type": "off",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S12",
+      "type": "off",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S14",
+      "type": "off",
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S14",
+      "type": "off",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S15",
+      "type": "off",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S16",
+      "type": "vacation",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S17",
+      "type": "vacation",
+      "start_date": "2026-12-09",
+      "end_date": "2026-12-09"
+    },
+    {
+      "staff_ref": "S18",
+      "type": "vacation",
+      "start_date": "2026-12-18",
+      "end_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S19",
+      "type": "vacation",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S20",
+      "type": "vacation",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S20",
+      "type": "vacation",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S21",
+      "type": "vacation",
+      "start_date": "2026-12-06",
+      "end_date": "2026-12-06"
+    },
+    {
+      "staff_ref": "S21",
+      "type": "vacation",
+      "start_date": "2026-12-08",
+      "end_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S22",
+      "type": "off",
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S22",
+      "type": "off",
+      "start_date": "2026-12-18",
+      "end_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S23",
+      "type": "off",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-07"
+    },
+    {
+      "staff_ref": "S23",
+      "type": "vacation",
+      "start_date": "2026-12-10",
+      "end_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S23",
+      "type": "vacation",
+      "start_date": "2026-12-17",
+      "end_date": "2026-12-17"
+    },
+    {
+      "staff_ref": "S25",
+      "type": "vacation",
+      "start_date": "2026-12-08",
+      "end_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S25",
+      "type": "off",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S26",
+      "type": "off",
+      "start_date": "2026-12-09",
+      "end_date": "2026-12-10"
+    },
+    {
+      "staff_ref": "S26",
+      "type": "off",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-16"
+    },
+    {
+      "staff_ref": "S27",
+      "type": "off",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-14"
+    },
+    {
+      "staff_ref": "S28",
+      "type": "off",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-08"
+    },
+    {
+      "staff_ref": "S31",
+      "type": "vacation",
+      "start_date": "2026-12-10",
+      "end_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S31",
+      "type": "vacation",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S33",
+      "type": "vacation",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S62",
+      "type": "off",
+      "start_date": "2026-12-18",
+      "end_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S01",
+      "type": "vacation",
+      "start_date": "2026-12-18",
+      "end_date": "2026-12-18"
+    },
+    {
+      "staff_ref": "S05",
+      "type": "vacation",
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S06",
+      "type": "vacation",
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-11"
+    },
+    {
+      "staff_ref": "S09",
+      "type": "vacation",
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-11"
+    }
+  ]
+}
