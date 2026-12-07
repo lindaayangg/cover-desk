@@ -2,6 +2,8 @@
 
 **Live URL:** https://cover-desk-livid.vercel.app
 
+**Password:** the live site is password protected. Please enter the password attached in the email!
+
 Cover Desk finds cover for staff absences in a hospital imaging department. It's built for one person: the manager of the Imaging Department at Markham Stouffville Hospital in my hometown.
 
 ## The problem
