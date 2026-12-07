@@ -8,13 +8,13 @@ The manager builds the schedule entirely by hand. On a bad day several people ar
 
 ## Status
 
-Skeleton with a database connection. Placeholder home page, `/api/health`, and a draft schema (not yet applied to the database). No auth yet.
+Skeleton with a database connection. Placeholder home page, `/api/health`, and a draft schema (not yet applied to the database). A single shared password protects the app.
 
 ## Stack
 
 - Next.js (App Router) + TypeScript, deployed on Vercel
 - Neon Postgres (Vercel Marketplace, Free plan) via `@neondatabase/serverless` + Drizzle ORM. Env vars are injected by Vercel; pull locally with `vercel env pull .env.local`.
-- No auth chosen yet. Ask before adding it.
+- Auth is one password (`APP_PASSWORD`) and a browser-session cookie, gated in `src/proxy.ts`. No accounts. Ask before changing it.
 
 ## Database
 

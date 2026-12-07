@@ -1152,3 +1152,39 @@ button {
     margin-left: 0;
   }
 }
+
+/* ---------- Login ---------- */
+
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 20px;
+}
+
+.login form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 320px;
+  padding: 28px;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-float);
+}
+
+.login label {
+  font-weight: 600;
+}
+
+.login input {
+  min-height: 42px;
+  padding: 5px 12px;
+  border: 1px solid #b8c4c9;
+  border-radius: 6px;
+}
+
+.login [role="alert"] {
+  color: var(--danger);
+}

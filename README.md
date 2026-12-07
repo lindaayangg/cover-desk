@@ -93,5 +93,5 @@ priorities means moving a line. Station priority is a column on the station.
   important station to a more important one. The app doesn't suggest those moves yet.
 - **Tracking external staff.** When nobody internal can cover, the manager reaches out to staff at other
   hospitals. Cover Desk doesn't model them.
-- **Accounts and roles.** It is built for one person, so there is no login, and the audit log records
-  what was approved but not who approved it.
+- **Accounts and roles.** It is built for one person, so sign-in is a single shared password
+  (`APP_PASSWORD`), and the audit log records what was approved but not who approved it.
