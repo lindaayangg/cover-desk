@@ -32,7 +32,12 @@ type Seed = {
     station_code: string;
     status: Insert<typeof staffStation>["status"];
   }[];
-  shifts: { staff_ref: string; shift_type_code: string; start_date: string }[];
+  // A null staff_ref is an open shift.
+  shifts: {
+    staff_ref: string | null;
+    shift_type_code: string;
+    start_date: string;
+  }[];
   leave: {
     staff_ref: string;
     type: Insert<typeof leave>["type"];
@@ -50,8 +55,12 @@ function idsByKey(keys: string[]) {
   };
 }
 
+// Usage: npm run db:seed -- [--reset] [file]. --reset erases every table first.
 async function main() {
-  const seed: Seed = JSON.parse(readFileSync("data/seed.json", "utf8"));
+  const args = process.argv.slice(2);
+  const reset = args.includes("--reset");
+  const file = args.find((a) => !a.startsWith("--")) ?? "data/seed.json";
+  const seed: Seed = JSON.parse(readFileSync(file, "utf8"));
 
   const missing = seed.staff.filter((s) => s.employment_type === null);
   if (missing.length) {
@@ -61,9 +70,12 @@ async function main() {
   }
 
   const db = getDb();
-  if ((await db.$count(station)) > 0 || (await db.$count(staff)) > 0) {
+  if (
+    !reset &&
+    ((await db.$count(station)) > 0 || (await db.$count(staff)) > 0)
+  ) {
     throw new Error(
-      "Database already has data; refusing to seed on top of it.",
+      "Database already has data; pass --reset to erase it and seed again.",
     );
   }
 
@@ -73,6 +85,12 @@ async function main() {
   // Staff and shift types get explicit ids so dependent rows can reference them
   // in the same batch, which Neon runs as one transaction: all rows or none.
   await db.batch([
+    // Inside the batch, so a failed insert also undoes the erase.
+    db.execute(
+      reset
+        ? sql`truncate plan_log, leave, shift, staff_station, shift_type, staff, station restart identity`
+        : sql`select 1`,
+    ),
     db
       .insert(station)
       .values(
@@ -114,7 +132,7 @@ async function main() {
     ),
     db.insert(shift).values(
       seed.shifts.map((r) => ({
-        staffId: staffId(r.staff_ref),
+        staffId: r.staff_ref === null ? null : staffId(r.staff_ref),
         shiftTypeId: shiftTypeId(r.shift_type_code),
         startDate: r.start_date,
       })),
