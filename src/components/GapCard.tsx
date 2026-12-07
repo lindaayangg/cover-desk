@@ -21,9 +21,23 @@ export type GapView = {
 
 const VISIBLE = 5;
 
-function describeNeed(schedule: Schedule, shift: Shift) {
+function NeededWarning({
+  schedule,
+  shift,
+}: {
+  schedule: Schedule;
+  shift: Shift;
+}) {
   const type = schedule.shiftTypes.find((t) => t.id === shift.shiftTypeId)!;
-  return `Only cover for ${type.code}, ${formatLongDate(shift.startDate)}`;
+  return (
+    <p className="candidate-warning">
+      <span aria-hidden>⚠</span>
+      <span>
+        Only cover for <b>{type.code}</b>,{" "}
+        <b>{formatLongDate(shift.startDate)}</b>
+      </span>
+    </p>
+  );
 }
 
 export function GapCard({
@@ -102,10 +116,12 @@ export function GapCard({
                   </p>
                   <p className="candidate-reasons">
                     {c.weekHours} h this week with this shift
-                    {c.neededFor && ` · ${describeNeed(schedule, c.neededFor)}`}
                   </p>
                   {reasonsText(c) && (
                     <p className="candidate-reasons">{reasonsText(c)}</p>
+                  )}
+                  {c.neededFor && (
+                    <NeededWarning schedule={schedule} shift={c.neededFor} />
                   )}
                 </div>
                 <div className="candidate-action">
