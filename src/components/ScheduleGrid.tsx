@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { findLeave } from "@/domain/gaps";
+import { findLeave } from "@/domain/cover/gaps";
 import { datesBetween } from "@/lib/dates";
 import { cellKey, type CellItem } from "@/components/cells";
 import {

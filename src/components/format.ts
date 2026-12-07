@@ -1,4 +1,4 @@
-import type { Operation } from "@/domain/plan";
+import type { Operation } from "@/domain/plan/plan";
 import type { Leave, Schedule, ShiftType, Staff } from "@/types/schedule";
 
 export const LEAVE_LABELS: Record<Leave["type"], string> = {

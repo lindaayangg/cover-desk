@@ -1,9 +1,9 @@
-import type { Target } from "@/domain/plan";
-import { overlaps } from "@/domain/interval";
-import { buildContext } from "./context";
-import { checkEligibility, checkOvertime } from "./evaluate";
-import { computeEligibilityFacts, computeOvertimeFacts } from "./facts";
-import type { Eligibility, Overtime } from "./types";
+import type { Target } from "@/domain/plan/plan";
+import { overlaps } from "@/domain/time/interval";
+import { buildContext } from "@/policy/context";
+import { checkEligibility, checkOvertime } from "@/policy/engine/evaluate";
+import { computeEligibilityFacts, computeOvertimeFacts } from "@/policy/facts";
+import type { Eligibility, Overtime } from "@/policy/types";
 import type { Schedule, Staff } from "@/types/schedule";
 
 export type Assessment = { eligibility: Eligibility; overtime: Overtime };

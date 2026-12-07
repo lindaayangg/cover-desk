@@ -1,7 +1,7 @@
-import { findGaps } from "@/domain/gaps";
-import { applyPlan, type Operation } from "@/domain/plan";
+import { findGaps } from "@/domain/cover/gaps";
+import { applyPlan, type Operation } from "@/domain/plan/plan";
 import { isId } from "@/lib/ids";
-import { checkPlan } from "@/policy/check-plan";
+import { checkPlan } from "@/domain/plan/check-plan";
 import { persistPlan, ScheduleChangedError } from "@/server/db/plan";
 import { parseLeave } from "./leave";
 import { getScheduleSnapshot, InvalidScheduleError } from "./schedule";

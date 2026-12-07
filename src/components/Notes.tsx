@@ -1,4 +1,4 @@
-import type { Assessment } from "@/policy/candidates";
+import type { Assessment } from "@/domain/cover/candidates";
 
 type Tone = "approval" | "overtime";
 

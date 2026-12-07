@@ -1,13 +1,7 @@
-import { eligibilityRules } from "./rules/eligibility";
-import { overtimeRules } from "./rules/overtime";
-import type {
-  Condition,
-  Eligibility,
-  EligibilityFacts,
-  Overtime,
-  OvertimeFacts,
-  Rule,
-} from "./types";
+import { eligibilityRules } from "@/policy/rules/eligibility";
+import { overtimeRules } from "@/policy/rules/overtime";
+import type { Condition, Eligibility, Overtime, Rule } from "@/policy/types";
+import type { EligibilityFacts, OvertimeFacts } from "@/policy/facts";
 
 function isMet<F>(condition: Condition<F>, facts: F) {
   const actual = facts[condition.fact];

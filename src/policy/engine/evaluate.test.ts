@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkEligibility, checkOvertime, findMatchingRules } from "./evaluate";
-import type { EligibilityFacts, OvertimeFacts, Rule } from "./types";
+import type { Rule } from "@/policy/types";
+import type { EligibilityFacts, OvertimeFacts } from "@/policy/facts";
 
 type F = { a: number; b: boolean };
 const rule = (id: string, when: Rule<F, "x">["when"]): Rule<F, "x"> => ({

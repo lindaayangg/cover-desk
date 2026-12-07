@@ -1,7 +1,7 @@
-import { findLeave } from "@/domain/gaps";
-import { applyPlan, type Operation } from "@/domain/plan";
-import { checkEligibility } from "./evaluate";
-import { computeEligibilityFacts } from "./facts";
+import { findLeave } from "@/domain/cover/gaps";
+import { applyPlan, type Operation } from "./plan";
+import { checkEligibility } from "@/policy/engine/evaluate";
+import { computeEligibilityFacts } from "@/policy/facts";
 import { isWeekend } from "@/lib/dates";
 import type { Schedule } from "@/types/schedule";
 

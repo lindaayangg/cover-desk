@@ -12,7 +12,7 @@ import {
   time,
   timestamp,
 } from "drizzle-orm/pg-core";
-import type { Operation } from "@/domain/plan";
+import type { Operation } from "@/domain/plan/plan";
 
 export const employmentType = pgEnum("employment_type", [
   "full_time",

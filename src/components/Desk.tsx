@@ -2,14 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
-import { findGaps, type Gap } from "@/domain/gaps";
+import { findGaps, type Gap } from "@/domain/cover/gaps";
 import {
   applyPlan,
   planCover,
   planShiftDelete,
   type Operation,
-} from "@/domain/plan";
-import { assess, rankCandidates } from "@/policy/candidates";
+} from "@/domain/plan/plan";
+import { assess, rankCandidates } from "@/domain/cover/candidates";
 import {
   buildCells,
   cellKey,

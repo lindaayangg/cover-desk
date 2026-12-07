@@ -1,5 +1,5 @@
 import { blockedReasons } from "@/components/Notes";
-import type { Candidate } from "@/policy/candidates";
+import type { Candidate } from "@/domain/cover/candidates";
 
 // People who cannot cover, grouped by why, so a long list reads as a few lines.
 export function NotEligible({ candidates }: { candidates: Candidate[] }) {

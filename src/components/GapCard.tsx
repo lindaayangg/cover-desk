@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { formerOwnerId, type OpenShift } from "@/components/cells";
-import type { Candidate } from "@/policy/candidates";
+import type { Candidate } from "@/domain/cover/candidates";
 import {
   EMPLOYMENT_LABELS,
   LEAVE_LABELS,

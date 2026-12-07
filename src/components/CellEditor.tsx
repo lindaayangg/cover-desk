@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { findLeave } from "@/domain/gaps";
-import { planIndex, type Operation } from "@/domain/plan";
+import { findLeave } from "@/domain/cover/gaps";
+import { planIndex, type Operation } from "@/domain/plan/plan";
 import {
   assess,
   hasStationRecord,
   overlappingShifts,
   tier,
-} from "@/policy/candidates";
+} from "@/domain/cover/candidates";
 import type { CellItem } from "@/components/cells";
 import {
   EMPLOYMENT_LABELS,
